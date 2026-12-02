@@ -1,0 +1,51 @@
+name: Auto release
+
+# Every green push to main is released as the upstream version it is built on plus this fork's patch level, for example
+# v1.29.3-agent-pool.1, so the control panel CLIProxyAPI downloads from the latest release is always the tip. The patch level is the
+# highest existing one for that upstream version plus one; a commit that already carries a release tag is skipped, so a re-run never
+# publishes twice.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: auto-release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+          fetch-depth: 0
+      - name: Fetch tags
+        run: git fetch --tags --force origin
+      - name: Tag the commit and start the release build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha="$(git rev-parse HEAD)"
+          existing="$(git tag --points-at "$sha" --list 'v*-agent-pool.*')"
+          if [ -n "$existing" ]; then
+            echo "$sha already released as $existing"
+            exit 0
+          fi
+          upstream="$(git describe --tags --abbrev=0 --match 'v[0-9]*' --exclude '*-agent-pool.*' "$sha")"
+          last="$(git tag --list "${upstream}-agent-pool.*" | sed "s/^${upstream}-agent-pool\\.//" | sort -n | tail -1)"
+          tag="${upstream}-agent-pool.$(( ${last:-0} + 1 ))"
+          # The tag is created through the API so no git credential has to be stored in the checkout.
+          gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/${tag}" -f sha="$sha" >/dev/null
+          echo "tagged $sha as $tag"
+          # A tag made with the workflow token starts no workflow, so the build is started explicitly on the tag.
+          gh workflow run release.yml --repo "${GITHUB_REPOSITORY}" --ref "$tag"

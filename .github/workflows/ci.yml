@@ -30,3 +30,20 @@ jobs:
 
       - name: Verify
         run: bun run verify
+
+  # One check that fails only when the verify job failed or was cancelled, for merge-when-green to wait on.
+  required-checks:
+    name: Required Checks
+    if: always()
+    needs: [verify]
+    runs-on: ubuntu-latest
+    steps:
+      - name: No job failed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            case "$result" in
+              failure|cancelled) echo "A job finished as $result."; exit 1 ;;
+            esac
+          done

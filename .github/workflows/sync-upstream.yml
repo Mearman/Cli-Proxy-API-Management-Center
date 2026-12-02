@@ -1,0 +1,32 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      # The deploy key pushes the branch, so CI runs on it; a push made with the workflow token starts no workflow.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+      - uses: ExaDev/sync-upstream@a7a2a6c26a6b03cb677318d8f3800029c9ced9c9
+        with:
+          trunk: main
+          upstream-url: https://github.com/router-for-me/Cli-Proxy-API-Management-Center.git
+          upstream-branch: main
+          mirror-tags: "1"
