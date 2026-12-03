@@ -1,11 +1,12 @@
 name: Build and Release
 
-# A tag pushed by a person starts this directly. The automatic release workflow creates its tags with the workflow token, which starts no
+# Only this fork's own release tags start a build: upstream's tags are mirrored here and must never become the latest release, which every
+# instance downloads. A tag pushed by a person starts this directly. The automatic release workflow creates its tags with the workflow token, which starts no
 # workflow, so it starts this one with workflow_dispatch on the new tag.
 on:
   push:
     tags:
-      - 'v*'
+      - 'v*-agent-pool.*'
   workflow_dispatch:
 
 jobs:
@@ -50,7 +51,7 @@ jobs:
         run: |
           set -euo pipefail
           current_tag="${GITHUB_REF_NAME}"
-          previous_tag="$(git tag --list 'v*' --sort=-v:refname | grep -v "^${current_tag}$" | head -n 1 || true)"
+          previous_tag="$(git tag --list 'v*-agent-pool.*' --sort=-v:refname | grep -v "^${current_tag}$" | head -n 1 || true)"
           if [ -n "${previous_tag}" ]; then
             range="${previous_tag}..${current_tag}"
           else
