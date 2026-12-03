@@ -1,11 +1,13 @@
 name: CI
 
+# The sync branch is pushed with a deploy key, so its run is a push; a pull request opened by the workflow token needs approval before CI runs.
 on:
   pull_request:
   push:
     branches:
       - main
       - dev
+      - 'sync/upstream-*'
 
 jobs:
   verify:
