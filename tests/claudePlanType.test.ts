@@ -124,3 +124,26 @@ describe('Claude plan type', () => {
     }
   );
 });
+
+describe('Claude Team seat tier', () => {
+  const team = (seatTier: string | undefined): ClaudeProfileResponse => ({
+    account: { has_claude_max: true },
+    organization: {
+      organization_type: 'claude_team',
+      subscription_status: 'active',
+      seat_tier: seatTier,
+    },
+  });
+
+  test.each([
+    ['team_standard', 'plan_team_standard'],
+    ['TEAM_STANDARD', 'plan_team_standard'],
+    ['team_tier_1', 'plan_team_premium'],
+  ] as const)('names the %s seat', (seatTier, expected) => {
+    expect(resolveClaudePlanType(team(seatTier))).toBe(expected);
+  });
+
+  test.each([undefined, '', 'team_tier_9'])('keeps plain Team for the seat tier %p', (seatTier) => {
+    expect(resolveClaudePlanType(team(seatTier))).toBe('plan_team');
+  });
+});

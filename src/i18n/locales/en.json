@@ -531,7 +531,9 @@
     "plan_max": "Max",
     "plan_max5": "Max",
     "plan_max20": "Ultra",
-    "plan_team": "Team"
+    "plan_team": "Team",
+    "plan_team_standard": "Team Standard",
+    "plan_team_premium": "Team Premium"
   },
   "codex_quota": {
     "title": "Codex Quota",

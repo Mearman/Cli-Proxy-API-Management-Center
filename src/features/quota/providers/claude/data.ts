@@ -174,6 +174,18 @@ const resolveClaudeMaxTier = (profile: ClaudeProfileResponse): string | null => 
   return null;
 };
 
+/**
+ * A Team organization's profile names the member's seat in `seat_tier`
+ * (`team_standard`, `team_tier_1` for a Premium seat). An absent or unrecognised
+ * value stays the undifferentiated 'plan_team'.
+ */
+const resolveClaudeTeamSeat = (profile: ClaudeProfileResponse): string => {
+  const seatTier = normalizeStringValue(profile.organization?.seat_tier)?.toLowerCase();
+  if (seatTier === 'team_standard') return 'plan_team_standard';
+  if (seatTier === 'team_tier_1') return 'plan_team_premium';
+  return 'plan_team';
+};
+
 export const resolveClaudePlanType = (profile: ClaudeProfileResponse | null): string | null => {
   if (!profile) return null;
 
@@ -185,7 +197,7 @@ export const resolveClaudePlanType = (profile: ClaudeProfileResponse | null): st
   )?.toLowerCase();
 
   if (organizationType === 'claude_team' && subscriptionStatus === 'active') {
-    return 'plan_team';
+    return resolveClaudeTeamSeat(profile);
   }
 
   // Account flags include personal subscriptions even for a Team-scoped token.
