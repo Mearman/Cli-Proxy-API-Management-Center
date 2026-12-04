@@ -516,7 +516,9 @@
     "plan_max": "Max",
     "plan_max5": "Max",
     "plan_max20": "Ultra",
-    "plan_team": "Team"
+    "plan_team": "Team",
+    "plan_team_standard": "Team 标准版",
+    "plan_team_premium": "Team 高级版"
   },
   "codex_quota": {
     "title": "Codex 额度",

@@ -192,6 +192,7 @@ export interface ClaudeProfileResponse {
     rate_limit_tier?: string;
     has_extra_usage_enabled?: boolean;
     subscription_status?: string;
+    seat_tier?: string;
     subscription_created_at?: string;
   };
 }
