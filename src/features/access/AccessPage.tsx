@@ -15,7 +15,11 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
-import { configFileApi, oauthCapabilitiesApi } from '@/services/api';
+import {
+  configFileApi,
+  oauthCapabilitiesApi,
+  OAuthCapabilitiesUnsupportedError,
+} from '@/services/api';
 import { useNotificationStore } from '@/stores';
 import type { OAuthCapabilityCatalogue } from '@/types/oauthCapabilities';
 import { getErrorMessage } from '@/utils/helpers';
@@ -55,6 +59,7 @@ export function AccessPage() {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [draftYaml, setDraftYaml] = useState('');
   const [error, setError] = useState('');
+  const [unsupported, setUnsupported] = useState(false);
   const [saving, setSaving] = useState(false);
   // An older response must never replace a newer one.
   const requestId = useRef(0);
@@ -75,8 +80,11 @@ export function AccessPage() {
       });
       setDraftYaml(snapshot.yaml);
       setError('');
+      setUnsupported(false);
     } catch (cause: unknown) {
-      if (id === requestId.current) setError(getErrorMessage(cause) || t('access.load_failed'));
+      if (id !== requestId.current) return;
+      if (cause instanceof OAuthCapabilitiesUnsupportedError) setUnsupported(true);
+      else setError(getErrorMessage(cause) || t('access.load_failed'));
     }
   }, [t]);
 
@@ -150,7 +158,13 @@ export function AccessPage() {
   if (!loaded || !state) {
     return (
       <div className={styles.page}>
-        {error ? (
+        {unsupported ? (
+          <EmptyState
+            title={t('access.unsupported_title')}
+            description={t('access.unsupported_message')}
+            action={<Button onClick={() => void load()}>{t('access.reload')}</Button>}
+          />
+        ) : error ? (
           <EmptyState
             title={t('access.load_failed')}
             description={error}

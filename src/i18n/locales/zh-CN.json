@@ -2651,6 +2651,8 @@
     "discard": "放弃",
     "saved": "访问配置已保存。",
     "load_failed": "无法加载访问配置。",
+    "unsupported_title": "此代理版本过旧，无法使用访问控制页面",
+    "unsupported_message": "代理需要提供 OAuth 能力目录（GET /v8/management/oauth-capabilities）。请将代理更新到包含该接口的版本，然后重新加载。",
     "conflict": "配置已在别处更改并已重新加载，请重新进行修改。",
     "unsaved_title": "放弃未保存的访问更改？",
     "unsaved_message": "账户或授权有未保存的更改，离开此页面将丢弃这些更改。",

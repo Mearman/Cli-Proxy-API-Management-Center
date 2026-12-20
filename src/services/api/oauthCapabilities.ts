@@ -59,8 +59,24 @@ export function normalizeOAuthCapabilities(response: unknown): OAuthCapabilityCa
   return { capabilities, patterns, accounts };
 }
 
+/** The proxy predates the catalogue endpoint, so nothing can be offered or checked. */
+export class OAuthCapabilitiesUnsupportedError extends Error {
+  constructor() {
+    super('This proxy does not provide the OAuth capability catalogue');
+    this.name = 'OAuthCapabilitiesUnsupportedError';
+  }
+}
+
+const isNotFound = (error: unknown): boolean =>
+  error !== null && typeof error === 'object' && 'status' in error && error.status === 404;
+
 export const oauthCapabilitiesApi = {
   async get(): Promise<OAuthCapabilityCatalogue> {
-    return normalizeOAuthCapabilities(await apiClient.get<unknown>('/oauth-capabilities'));
+    try {
+      return normalizeOAuthCapabilities(await apiClient.get<unknown>('/oauth-capabilities'));
+    } catch (error: unknown) {
+      if (isNotFound(error)) throw new OAuthCapabilitiesUnsupportedError();
+      throw error;
+    }
   },
 };

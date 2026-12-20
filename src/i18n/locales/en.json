@@ -2660,6 +2660,8 @@
     "discard": "Discard",
     "saved": "Access configuration saved.",
     "load_failed": "Could not load the access configuration.",
+    "unsupported_title": "This proxy is too old for the Access page",
+    "unsupported_message": "The proxy has to provide the OAuth capability catalogue (GET /v8/management/oauth-capabilities). Update the proxy to a release that includes it, then reload.",
     "conflict": "The configuration changed elsewhere and was reloaded. Repeat your edits.",
     "unsaved_title": "Discard unsaved access changes?",
     "unsaved_message": "You have unsaved changes to accounts or grants. Leaving this page discards them.",

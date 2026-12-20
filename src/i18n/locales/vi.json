@@ -2660,6 +2660,8 @@
     "discard": "Hủy bỏ",
     "saved": "Đã lưu cấu hình truy cập.",
     "load_failed": "Không thể tải cấu hình truy cập.",
+    "unsupported_title": "Proxy này quá cũ để dùng trang Truy cập",
+    "unsupported_message": "Proxy phải cung cấp danh mục khả năng OAuth (GET /v8/management/oauth-capabilities). Hãy cập nhật proxy lên bản phát hành có sẵn danh mục này rồi tải lại.",
     "conflict": "Cấu hình đã thay đổi ở nơi khác và đã được tải lại. Hãy thực hiện lại các chỉnh sửa.",
     "unsaved_title": "Hủy các thay đổi truy cập chưa lưu?",
     "unsaved_message": "Bạn có thay đổi chưa lưu về tài khoản hoặc quyền. Rời khỏi trang này sẽ hủy chúng.",

@@ -2651,6 +2651,8 @@
     "discard": "捨棄",
     "saved": "存取設定已儲存。",
     "load_failed": "無法載入存取設定。",
+    "unsupported_title": "此代理版本過舊，無法使用存取控制頁面",
+    "unsupported_message": "代理需要提供 OAuth 能力目錄（GET /v8/management/oauth-capabilities）。請將代理更新到包含該介面的版本，然後重新載入。",
     "conflict": "設定已在別處變更並已重新載入，請重新進行修改。",
     "unsaved_title": "捨棄未儲存的存取變更？",
     "unsaved_message": "帳戶或授權有未儲存的變更，離開此頁面將捨棄這些變更。",

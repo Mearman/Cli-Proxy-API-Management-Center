@@ -2660,6 +2660,8 @@
     "discard": "Vazgeç",
     "saved": "Erişim yapılandırması kaydedildi.",
     "load_failed": "Erişim yapılandırması yüklenemedi.",
+    "unsupported_title": "Bu proxy Erişim sayfası için çok eski",
+    "unsupported_message": "Proxy'nin OAuth yetenek kataloğunu (GET /v8/management/oauth-capabilities) sunması gerekir. Proxy'yi bunu içeren bir sürüme güncelleyin, ardından yeniden yükleyin.",
     "conflict": "Yapılandırma başka bir yerde değişti ve yeniden yüklendi. Düzenlemelerinizi yeniden yapın.",
     "unsaved_title": "Kaydedilmemiş erişim değişiklikleri silinsin mi?",
     "unsaved_message": "Hesaplarda veya izinlerde kaydedilmemiş değişiklikler var. Bu sayfadan ayrılırsanız silinirler.",
