@@ -1,0 +1,296 @@
+@use '../../styles/mixins' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sectionTitle {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.changes,
+.problems {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+
+  ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-secondary);
+  }
+}
+
+.problems {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+
+  ul {
+    color: var(--warning-text);
+  }
+}
+
+.hint,
+.empty {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+}
+
+.empty {
+  color: var(--text-muted);
+}
+
+.rows {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(80px, 160px) 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.alias {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.provider {
+  color: var(--text-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.identity {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.pinForm {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(140px, 220px) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.client {
+  border-top: 1px solid var(--border-color);
+  padding: 8px 0;
+
+  &:first-of-type {
+    border-top: 0;
+  }
+}
+
+.clientSummary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.clientKey {
+  font-weight: 600;
+}
+
+.count {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+.warn {
+  color: var(--warning-text);
+  font-size: 12px;
+}
+
+.clientBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 0 8px 16px;
+}
+
+.aliasBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aliasTitle {
+  margin: 0;
+  font-size: 14px;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.presets {
+  display: flex;
+  gap: 16px;
+}
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--primary-color);
+  cursor: pointer;
+  font: inherit;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.family {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.familyName {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--text-secondary);
+}
+
+.capabilities {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 4px 16px;
+}
+
+.capability {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.capabilityLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.capabilityId {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+
+.summary {
+  padding-left: 26px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.access {
+  padding: 0 6px;
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  line-height: 18px;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.access_write {
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.access_destructive {
+  border-color: var(--destructive-30);
+  color: var(--destructive-color);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.patternForm {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.textInput {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (max-width: 720px) {
+  .row,
+  .pinForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
