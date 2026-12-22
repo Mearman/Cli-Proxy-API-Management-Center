@@ -2739,8 +2739,7 @@
     "bucket": "{{time}}: 요청 {{requests}}건, 실패 {{failed}}건",
     "search": "로그 검색",
     "window": "기간",
-    "previous_page": "이전 페이지",
-    "next_page": "다음 페이지",
+    "load_more": "더 보기",
     "no_logs": "이 기간에는 로그가 없습니다."
   }
 }

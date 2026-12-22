@@ -2730,8 +2730,7 @@
     "bucket": "{{time}}：{{requests}} 个请求，{{failed}} 个失败",
     "search": "搜索日志",
     "window": "时间范围",
-    "previous_page": "上一页",
-    "next_page": "下一页",
+    "load_more": "加载更多",
     "no_logs": "此时间段内没有日志。"
   }
 }

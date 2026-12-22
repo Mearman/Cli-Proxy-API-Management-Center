@@ -2740,8 +2740,7 @@
     "bucket": "{{time}}: {{requests}} istek, {{failed}} başarısız",
     "search": "Günlüklerde ara",
     "window": "Zaman aralığı",
-    "previous_page": "Önceki sayfa",
-    "next_page": "Sonraki sayfa",
+    "load_more": "Daha fazla yükle",
     "no_logs": "Bu aralıkta günlük kaydı yok."
   }
 }

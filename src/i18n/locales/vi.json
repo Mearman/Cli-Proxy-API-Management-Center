@@ -2739,8 +2739,7 @@
     "bucket": "{{time}}: {{requests}} yêu cầu, {{failed}} thất bại",
     "search": "Tìm trong nhật ký",
     "window": "Khoảng thời gian",
-    "previous_page": "Trang trước",
-    "next_page": "Trang sau",
+    "load_more": "Tải thêm",
     "no_logs": "Không có mục nhật ký nào trong khoảng này."
   }
 }

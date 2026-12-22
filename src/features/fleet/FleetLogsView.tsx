@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { fleetApi } from '@/services/api/fleet';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
+import { collectFleetLogs, REQUESTS_PER_SCREEN } from './model';
 import { useFleetQuery } from './useFleet';
 import styles from './fleet.module.scss';
 
@@ -18,18 +19,19 @@ export function FleetLogsView({ host }: { host: string }) {
   const [since, setSince] = useState('1h');
   const [search, setSearch] = useState('');
   const q = useDeferredValue(search.trim());
-  // The cursors of the pages opened so far, tied to the query that produced them.
+  // How many screenfuls have been asked for, tied to the query they were asked of.
   const queryKey = `${host}|${since}|${q}`;
-  const [paging, setPaging] = useState<{ key: string; cursors: string[] }>({
-    key: queryKey,
-    cursors: [''],
-  });
-  const cursors = paging.key === queryKey ? paging.cursors : [''];
-  const after = cursors[cursors.length - 1];
+  const [shown, setShown] = useState({ key: queryKey, screens: 1 });
+  const screens = shown.key === queryKey ? shown.screens : 1;
 
   const load = useCallback(
-    (signal: AbortSignal) => fleetApi.logs({ host, since, limit: PAGE_SIZE, q, after }, signal),
-    [host, since, q, after]
+    (signal: AbortSignal) =>
+      collectFleetLogs(
+        (after) => fleetApi.logs({ host, since, limit: PAGE_SIZE, q, after }, signal),
+        screens * PAGE_SIZE,
+        screens * REQUESTS_PER_SCREEN
+      ),
+    [host, since, q, screens]
   );
   const { data, error, refresh } = useFleetQuery(load);
   useHeaderRefresh(refresh);
@@ -51,19 +53,10 @@ export function FleetLogsView({ host }: { host: string }) {
         />
         <Button
           variant="secondary"
-          disabled={cursors.length === 1}
-          onClick={() => setPaging({ key: queryKey, cursors: cursors.slice(0, -1) })}
+          disabled={!data?.hasMore}
+          onClick={() => setShown({ key: queryKey, screens: screens + 1 })}
         >
-          {t('fleet.previous_page')}
-        </Button>
-        <Button
-          variant="secondary"
-          disabled={!data?.hasMore || !data.nextCursor}
-          onClick={() =>
-            data && setPaging({ key: queryKey, cursors: [...cursors, data.nextCursor] })
-          }
-        >
-          {t('fleet.next_page')}
+          {t('fleet.load_more')}
         </Button>
       </div>
       {error && <p className={styles.partial}>{error}</p>}
@@ -73,7 +66,9 @@ export function FleetLogsView({ host }: { host: string }) {
         </p>
       )}
       {!data && !error && <p className={styles.note}>{t('common.loading')}</p>}
-      {data && data.entries.length === 0 && <p className={styles.note}>{t('fleet.no_logs')}</p>}
+      {data && data.entries.length === 0 && !data.hasMore && (
+        <p className={styles.note}>{t('fleet.no_logs')}</p>
+      )}
       {data && data.entries.length > 0 && (
         <ol className={styles.logs}>
           {data.entries.map((entry, index) => (

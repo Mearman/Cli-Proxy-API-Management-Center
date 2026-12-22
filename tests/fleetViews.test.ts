@@ -5,7 +5,13 @@ import {
   normalizeFleetInstances,
   normalizeFleetLogs,
 } from '../src/services/api/fleet';
-import { ALL_SCOPE, LOCAL_SCOPE, instanceStatus, resolveScope } from '../src/features/fleet/model';
+import {
+  ALL_SCOPE,
+  LOCAL_SCOPE,
+  collectFleetLogs,
+  instanceStatus,
+  resolveScope,
+} from '../src/features/fleet/model';
 
 const NOW = Date.parse('2026-01-01T01:00:00Z');
 
@@ -82,5 +88,42 @@ describe('fleet model', () => {
     expect(resolveScope('gone', instances.instances)).toBe(LOCAL_SCOPE);
     expect(resolveScope('beta', instances.instances)).toBe('beta');
     expect(resolveScope(ALL_SCOPE, instances.instances)).toBe(ALL_SCOPE);
+  });
+});
+
+describe('fleet log paging', () => {
+  const page = (times: string[], next: string) =>
+    normalizeFleetLogs({
+      configured: true,
+      entries: times.map((timestamp) => ({ host: 'a', timestamp, line: timestamp })),
+      has_more: next !== '',
+      next_cursor: next,
+    });
+
+  test('follows an empty page and merges a later, older entry into time order', async () => {
+    const pages: Record<string, ReturnType<typeof page>> = {
+      '': page([], 'one'),
+      one: page(['2026-01-01T00:00:02Z'], 'two'),
+      two: page(['2026-01-01T00:00:01Z'], ''),
+    };
+    const logs = await collectFleetLogs((after) => Promise.resolve(pages[after]), 10, 5);
+    expect(logs.entries.map((entry) => entry.line)).toEqual([
+      '2026-01-01T00:00:01Z',
+      '2026-01-01T00:00:02Z',
+    ]);
+    expect(logs.hasMore).toBe(false);
+  });
+
+  test('stops at the request bound and still says there is more', async () => {
+    let made = 0;
+    const logs = await collectFleetLogs(
+      () => {
+        made += 1;
+        return Promise.resolve(page([], 'again'));
+      },
+      10,
+      3
+    );
+    expect([made, logs.hasMore]).toEqual([3, true]);
   });
 });

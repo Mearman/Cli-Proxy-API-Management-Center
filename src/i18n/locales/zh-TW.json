@@ -2730,8 +2730,7 @@
     "bucket": "{{time}}：{{requests}} 個請求，{{failed}} 個失敗",
     "search": "搜尋記錄",
     "window": "時間範圍",
-    "previous_page": "上一頁",
-    "next_page": "下一頁",
+    "load_more": "載入更多",
     "no_logs": "此時段內沒有記錄。"
   }
 }

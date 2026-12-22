@@ -2740,8 +2740,7 @@
     "bucket": "{{time}}: {{requests}} requests, {{failed}} failed",
     "search": "Search logs",
     "window": "Time window",
-    "previous_page": "Previous page",
-    "next_page": "Next page",
+    "load_more": "Load more",
     "no_logs": "No log entries in this window."
   }
 }
