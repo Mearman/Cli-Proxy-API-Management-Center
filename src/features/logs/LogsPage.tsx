@@ -1,4 +1,13 @@
-import { memo, useCallback, useDeferredValue, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import {
+  memo,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui/Card';
@@ -48,6 +57,10 @@ import { errorLogViewerReducer } from './model/errorLogViewer';
 import { shouldExitLogFullscreen } from './model/logFullscreen';
 import { useLogFilters } from './hooks/useLogFilters';
 import { isNearBottom, useLogScroller } from './hooks/useLogScroller';
+import { FleetLogsView } from '@/features/fleet/FleetLogsView';
+import { FleetScopeSelect } from '@/features/fleet/FleetScopeSelect';
+import { LOCAL_SCOPE } from '@/features/fleet/model';
+import { useFleetScope } from '@/features/fleet/useFleet';
 import styles from './LogsPage.module.scss';
 
 const INITIAL_DISPLAY_LINES = INITIAL_VISIBLE_LINES;
@@ -178,6 +191,8 @@ export function LogsPage() {
   const requestLogEnabled = config?.requestLog ?? false;
 
   const [activeTab, setActiveTab] = useState<TabType>('logs');
+  const fleet = useFleetScope();
+  const localLogs = fleet.scope === LOCAL_SCOPE;
   const [searchQuery, setSearchQuery] = useState('');
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [hideManagementLogs, setHideManagementLogs] = useLocalStorage(
@@ -221,7 +236,7 @@ export function LogsPage() {
     loadLogs,
     clearLogs,
   } = useLogStream({
-    active: activeTab === 'logs',
+    active: activeTab === 'logs' && localLogs,
     isFollowing: () => isNearBottom(logViewerRef.current),
     onFollow: () => requestScrollToBottom(),
   });
@@ -263,7 +278,10 @@ export function LogsPage() {
     }
   };
 
-  useHeaderRefresh(() => (activeTab === 'errors' ? loadErrorLogs() : loadLogs(false)));
+  useHeaderRefresh(
+    () => (activeTab === 'errors' ? loadErrorLogs() : loadLogs(false)),
+    activeTab === 'errors' || localLogs
+  );
 
   const downloadErrorLog = async (name: string) => {
     const session = requests.session.capture();
@@ -465,7 +483,10 @@ export function LogsPage() {
     async (raw: string) => {
       const ok = await copyToClipboard(raw);
       if (ok) {
-        showNotification(t('logs.copy_success', { defaultValue: 'Copied to clipboard' }), 'success');
+        showNotification(
+          t('logs.copy_success', { defaultValue: 'Copied to clipboard' }),
+          'success'
+        );
       } else {
         showNotification(t('logs.copy_failed', { defaultValue: 'Copy failed' }), 'error');
       }
@@ -558,10 +579,22 @@ export function LogsPage() {
             {t('logs.error_logs_modal_title')}
           </button>
         </div>
+        {fleet.available && activeTab === 'logs' && (
+          <FleetScopeSelect
+            scope={fleet.scope}
+            instances={fleet.instances}
+            onChange={(scope) => {
+              setFullscreenLogs(false);
+              fleet.setScope(scope);
+            }}
+          />
+        )}
       </header>
 
       <div className={styles.content}>
-        {activeTab === 'logs' && (
+        {activeTab === 'logs' && !localLogs && <FleetLogsView host={fleet.scope} />}
+
+        {activeTab === 'logs' && localLogs && (
           <Card
             className={[styles.logCard, fullscreenLogs ? styles.logCardFullscreen : '']
               .filter(Boolean)

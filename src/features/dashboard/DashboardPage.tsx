@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -19,6 +19,12 @@ import { Meter } from './components/Meter';
 import { Sparkline } from './components/Sparkline';
 import { ThroughputChart } from './components/ThroughputChart';
 import { useCountUp, useRevealGroup, useRevealOnScroll } from '@/hooks/motion';
+import { fleetApi } from '@/services/api/fleet';
+import { FleetActivityPanel } from '@/features/fleet/FleetActivityPanel';
+import { FleetInstancesPanel } from '@/features/fleet/FleetInstancesPanel';
+import { FleetScopeSelect } from '@/features/fleet/FleetScopeSelect';
+import { LOCAL_SCOPE } from '@/features/fleet/model';
+import { useFleetQuery, useFleetScope } from '@/features/fleet/useFleet';
 import { providerLabel, splitWindowMinutes, toneForSuccessRate, type MeterTone } from './utils';
 import styles from './dashboard.module.scss';
 
@@ -44,7 +50,23 @@ export function DashboardPage() {
   const { connectionStatus, connected, config, counts, traffic, providers, credentials, refresh } =
     useDashboardOverview();
 
-  useHeaderRefresh(refresh, connected);
+  const fleet = useFleetScope();
+  const { scope, refresh: refreshInstances } = fleet;
+  const loadActivity = useCallback(
+    (signal: AbortSignal) => fleetApi.activity(scope, '24h', signal),
+    [scope]
+  );
+  const activity = useFleetQuery(connected && scope !== LOCAL_SCOPE ? loadActivity : null);
+  const refreshActivity = activity.refresh;
+  const [now, setNow] = useState(() => Date.now());
+  const refreshAll = useCallback(() => {
+    setNow(Date.now());
+    refreshInstances();
+    refreshActivity();
+    return refresh();
+  }, [refresh, refreshInstances, refreshActivity]);
+
+  useHeaderRefresh(refreshAll, connected);
 
   /* Hero 与静态网格走分组级联；异步内容区（图表/供应商）保持整块 reveal */
   const heroRef = useRevealGroup<HTMLElement>();
@@ -335,11 +357,40 @@ export function DashboardPage() {
         <header className={styles.sectionHead}>
           <span className={styles.eyebrow}>{t('dashboard.traffic_eyebrow')}</span>
           <h2 className={styles.sectionTitle}>{t('dashboard.traffic_title')}</h2>
+          {fleet.available && (
+            <FleetScopeSelect scope={scope} instances={fleet.instances} onChange={fleet.setScope} />
+          )}
         </header>
         <div className={styles.panel}>
-          <ThroughputChart traffic={traffic} />
+          {scope === LOCAL_SCOPE ? (
+            <ThroughputChart traffic={traffic} />
+          ) : (
+            <FleetActivityPanel
+              activity={activity.data}
+              error={activity.error}
+              language={i18n.language}
+            />
+          )}
         </div>
       </section>
+
+      {/* ---------- Instances sharing the store ---------- */}
+      {fleet.available && (
+        <section className={styles.section}>
+          <header className={styles.sectionHead}>
+            <span className={styles.eyebrow}>{t('fleet.instances_eyebrow')}</span>
+            <h2 className={styles.sectionTitle}>{t('fleet.instances_title')}</h2>
+          </header>
+          <div className={styles.panel}>
+            <FleetInstancesPanel
+              instances={fleet.instances}
+              errors={fleet.errors}
+              now={now}
+              language={i18n.language}
+            />
+          </div>
+        </section>
+      )}
 
       {/* ---------- Provider fleet ---------- */}
       <section className={styles.section} ref={fleetRef}>

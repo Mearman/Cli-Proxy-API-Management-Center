@@ -1,0 +1,165 @@
+.partial {
+  margin: 0 0 12px;
+  color: var(--amber-color);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.mono {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+}
+
+.scroller {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  thead th {
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.ok,
+.live {
+  color: var(--viz-success);
+  border-color: currentColor;
+}
+
+.degraded {
+  color: var(--amber-color);
+  border-color: currentColor;
+}
+
+.stale {
+  color: var(--viz-failure);
+  border-color: currentColor;
+}
+
+.store {
+  color: var(--text-secondary);
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin: 0 0 16px;
+
+  dt {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+  }
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 120px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    min-width: 2px;
+    height: 100%;
+  }
+
+  span {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    min-height: 2px;
+    background: var(--viz-success);
+  }
+
+  i {
+    display: block;
+    background: var(--viz-failure);
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.logs {
+  max-height: 60vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+
+  li {
+    display: flex;
+    gap: 10px;
+    padding: 2px 0;
+  }
+}
+
+.logHost {
+  flex: none;
+  color: var(--text-tertiary);
+}
+
+.logLine {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.logError {
+  color: var(--viz-failure);
+}
+
+.logWarn {
+  color: var(--amber-color);
+}
