@@ -1,0 +1,44 @@
+name: Keep the fork release latest
+
+# Every proxy downloads the panel from the latest release. Upstream's tags are mirrored into this repository by a push that starts
+# workflows, and each tag runs the release workflow as it was in upstream's commit, which publishes an upstream build as latest. The
+# tag's own files cannot be changed, so this runs from the default branch after that build: it demotes the upstream release to a
+# pre-release and marks the newest fork release latest again.
+on:
+  workflow_run:
+    workflows: [Build and Release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keep-fork-release-latest
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Demote upstream builds and restore the fork release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          latest="$(gh api "repos/$REPO/releases/latest" --jq .tag_name)"
+          case "$latest" in
+            *-agent-pool.*) echo "latest is already a fork release: $latest"; exit 0 ;;
+          esac
+          fork="$(gh release list --repo "$REPO" --limit 100 --json tagName,publishedAt,isPrerelease \
+            --jq '[.[] | select((.tagName | contains("-agent-pool.")) and (.isPrerelease | not))] | sort_by(.publishedAt) | last | .tagName // ""')"
+          if [ -z "$fork" ]; then
+            echo "no fork release to restore" >&2
+            exit 1
+          fi
+          gh release edit "$latest" --repo "$REPO" --prerelease
+          gh release edit "$fork" --repo "$REPO" --latest
+          now="$(gh api "repos/$REPO/releases/latest" --jq .tag_name)"
+          echo "latest was $latest, now $now"
+          test "$now" = "$fork"
