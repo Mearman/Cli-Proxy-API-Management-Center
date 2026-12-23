@@ -2712,6 +2712,7 @@
     "access_destructive": "파괴적"
   },
   "fleet": {
+    "traffic_title": "최근 24시간 플릿 요청",
     "scope_label": "표시할 데이터",
     "scope_local": "이 인스턴스",
     "scope_all": "전체 플릿",

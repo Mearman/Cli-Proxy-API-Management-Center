@@ -2733,6 +2733,7 @@
     "access_destructive": "разрушающее"
   },
   "fleet": {
+    "traffic_title": "Запросы кластера за 24 часа",
     "scope_label": "Показать данные",
     "scope_local": "Этот экземпляр",
     "scope_all": "Весь кластер",

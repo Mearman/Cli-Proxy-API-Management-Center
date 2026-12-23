@@ -49,6 +49,7 @@ export function FleetLogsView({ host }: { host: string }) {
           value={since}
           onChange={setSince}
           ariaLabel={t('fleet.window')}
+          fullWidth={false}
           options={WINDOWS.map((value) => ({ value, label: value }))}
         />
         <Button

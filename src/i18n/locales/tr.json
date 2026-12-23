@@ -2713,6 +2713,7 @@
     "access_destructive": "yıkıcı"
   },
   "fleet": {
+    "traffic_title": "Son 24 saatte filo istekleri",
     "scope_label": "Gösterilen veri",
     "scope_local": "Bu örnek",
     "scope_all": "Tüm filo",

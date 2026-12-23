@@ -128,6 +128,12 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
+
+  // The input's wrapper is a full-width block with a bottom margin, which would put each control on its own row.
+  > * {
+    width: auto;
+    margin: 0;
+  }
 }
 
 .logs {
@@ -162,4 +168,10 @@
 
 .logWarn {
   color: var(--amber-color);
+}
+
+// Both page headers are columns that would stretch the picker across the page.
+.scope {
+  align-self: flex-start;
+  min-width: 220px;
 }

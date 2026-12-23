@@ -2703,6 +2703,7 @@
     "access_destructive": "破坏性"
   },
   "fleet": {
+    "traffic_title": "集群请求，最近 24 小时",
     "scope_label": "数据范围",
     "scope_local": "当前实例",
     "scope_all": "整个集群",

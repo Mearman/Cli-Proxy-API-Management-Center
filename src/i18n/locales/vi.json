@@ -2712,6 +2712,7 @@
     "access_destructive": "phá hủy"
   },
   "fleet": {
+    "traffic_title": "Yêu cầu toàn cụm trong 24 giờ qua",
     "scope_label": "Hiển thị dữ liệu của",
     "scope_local": "Phiên bản này",
     "scope_all": "Toàn cụm",

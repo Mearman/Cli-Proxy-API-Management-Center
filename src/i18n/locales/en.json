@@ -2713,6 +2713,7 @@
     "access_destructive": "destructive"
   },
   "fleet": {
+    "traffic_title": "Fleet requests, last 24 hours",
     "scope_label": "Show data for",
     "scope_local": "This instance",
     "scope_all": "Whole fleet",

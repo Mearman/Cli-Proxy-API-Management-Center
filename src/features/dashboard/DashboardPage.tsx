@@ -356,7 +356,9 @@ export function DashboardPage() {
       <section className={styles.section} ref={trafficRef}>
         <header className={styles.sectionHead}>
           <span className={styles.eyebrow}>{t('dashboard.traffic_eyebrow')}</span>
-          <h2 className={styles.sectionTitle}>{t('dashboard.traffic_title')}</h2>
+          <h2 className={styles.sectionTitle}>
+            {t(scope === LOCAL_SCOPE ? 'dashboard.traffic_title' : 'fleet.traffic_title')}
+          </h2>
           {fleet.available && (
             <FleetScopeSelect scope={scope} instances={fleet.instances} onChange={fleet.setScope} />
           )}

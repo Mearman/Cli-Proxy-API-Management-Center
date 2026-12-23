@@ -2703,6 +2703,7 @@
     "access_destructive": "破壞性"
   },
   "fleet": {
+    "traffic_title": "叢集請求，最近 24 小時",
     "scope_label": "資料範圍",
     "scope_local": "目前執行個體",
     "scope_all": "整個叢集",
