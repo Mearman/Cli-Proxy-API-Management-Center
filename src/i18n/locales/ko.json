@@ -869,6 +869,7 @@
     "search_empty": "검색과 일치하는 매핑이 없습니다"
   },
   "remote_mcp": {
+    "select": "로그인할 서버",
     "title": "원격 MCP 계정",
     "empty": "로그인한 계정이 없습니다.",
     "disabled": "비활성화됨",
@@ -881,7 +882,7 @@
     "open_link": "동의 페이지 열기",
     "copy_link": "링크 복사",
     "callback_label": "콜백 URL",
-    "callback_note": "브라우저가 프록시와 다른 컴퓨터에 있으면 돌아온 페이지가 열리지 않습니다. 전체 주소를 여기에 붙여넣으세요.",
+    "callback_note": "브라우저에 invalid_scope 오류가 표시되거나 돌아온 페이지가 열리지 않으면 해당 페이지의 전체 주소를 여기에 붙여넣으세요.",
     "submit": "콜백 URL 제출",
     "cancel": "취소"
   },

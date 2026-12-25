@@ -14,6 +14,9 @@ export interface RemoteMcpAccountsProps {
   checking: string[];
   /** The authorization server whose sign-in is starting or waiting. */
   busy?: string;
+  /** Servers deselected for the next sign-in, by authorization server. */
+  excluded: Record<string, string[]>;
+  onToggle: (oauth: string, server: string) => void;
   onSignIn: (oauth: string) => void;
   onCheck: (account: RemoteMcpAccount) => void;
 }
@@ -24,6 +27,8 @@ export function RemoteMcpAccounts({
   checks,
   checking,
   busy,
+  excluded,
+  onToggle,
   onSignIn,
   onCheck,
 }: RemoteMcpAccountsProps) {
@@ -72,22 +77,47 @@ export function RemoteMcpAccounts({
           ))}
         </ul>
       )}
-      {overview.signIn.map((server) => (
-        <div key={server.oauth} className={styles.row}>
-          <Button
-            disabled={!server.ready || busy !== undefined}
-            loading={busy === server.oauth}
-            onClick={() => onSignIn(server.oauth)}
-          >
-            {t('remote_mcp.sign_in', { provider: server.oauth })}
-          </Button>
-          {!server.ready && (
-            <span className={styles.warning}>
-              {t('remote_mcp.not_ready', { variables: server.variables.join(', ') })}
-            </span>
-          )}
-        </div>
-      ))}
+      {overview.signIn.map((server) => {
+        const skipped = excluded[server.oauth] ?? [];
+        return (
+          <fieldset key={server.oauth} className={styles.signIn}>
+            <legend>{t('remote_mcp.select')}</legend>
+            <div className={styles.row}>
+              {server.servers.map((name) => (
+                <label key={name} title={server.accountDependent[name]}>
+                  <input
+                    type="checkbox"
+                    checked={!skipped.includes(name)}
+                    onChange={() => onToggle(server.oauth, name)}
+                  />{' '}
+                  {name}
+                </label>
+              ))}
+            </div>
+            {Object.entries(server.accountDependent).map(([name, note]) => (
+              <p key={name} className={styles.muted}>
+                <code>{name}</code>: {note}
+              </p>
+            ))}
+            <div className={styles.row}>
+              <Button
+                disabled={
+                  !server.ready || busy !== undefined || skipped.length >= server.servers.length
+                }
+                loading={busy === server.oauth}
+                onClick={() => onSignIn(server.oauth)}
+              >
+                {t('remote_mcp.sign_in', { provider: server.oauth })}
+              </Button>
+              {!server.ready && (
+                <span className={styles.warning}>
+                  {t('remote_mcp.not_ready', { variables: server.variables.join(', ') })}
+                </span>
+              )}
+            </div>
+          </fieldset>
+        );
+      })}
     </>
   );
 }

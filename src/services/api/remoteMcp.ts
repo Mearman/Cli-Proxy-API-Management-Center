@@ -5,6 +5,8 @@ import { apiClient } from './client';
 export interface RemoteMcpSignInServer {
   oauth: string;
   servers: string[];
+  /** For some servers, what about an account decides whether it can consent. */
+  accountDependent: Record<string, string>;
   /** Whether the running proxy holds the OAuth client, read from the listed environment variables. */
   ready: boolean;
   variables: string[];
@@ -70,6 +72,9 @@ export function normalizeRemoteMcpOverview(response: unknown): RemoteMcpOverview
       return {
         oauth: text(item, 'oauth'),
         servers: texts(item, 'servers'),
+        accountDependent: Object.fromEntries(
+          Object.entries(record(item.account_dependent)).map(([name, note]) => [name, String(note)])
+        ),
         ready: item.ready === true,
         variables: texts(item, 'variables'),
       };
@@ -104,8 +109,8 @@ export const remoteMcpApi = {
     }
   },
 
-  async signIn(oauth: string): Promise<RemoteMcpConsent> {
-    const body = record(await apiClient.post<unknown>('/remote-mcp/sign-in', { oauth }));
+  async signIn(oauth: string, servers: string[]): Promise<RemoteMcpConsent> {
+    const body = record(await apiClient.post<unknown>('/remote-mcp/sign-in', { oauth, servers }));
     return { url: text(body, 'url'), state: text(body, 'state'), warnings: texts(body, 'warnings') };
   },
 
@@ -123,6 +128,15 @@ export const remoteMcpApi = {
     });
   },
 
-  submitCallback: (redirectUrl: string) =>
-    apiClient.post('/oauth/callback', { redirect_url: redirectUrl }),
+  /**
+   * The pasted address is the callback URL, or the authorization server's error page, which carries no
+   * state and never redirects back.
+   */
+  submitCallback: (state: string, pasted: string) =>
+    apiClient.post(
+      '/oauth/callback',
+      /\/oauth\/error|invalid_scope/.test(pasted)
+        ? { state, error: pasted }
+        : { redirect_url: pasted }
+    ),
 };

@@ -869,6 +869,7 @@
     "search_empty": "No mappings match your search"
   },
   "remote_mcp": {
+    "select": "Servers to sign in to",
     "title": "Remote MCP accounts",
     "empty": "No account is signed in.",
     "disabled": "Disabled",
@@ -881,7 +882,7 @@
     "open_link": "Open the consent page",
     "copy_link": "Copy link",
     "callback_label": "Callback URL",
-    "callback_note": "If the browser is on another machine than the proxy, the page it returns to will not load: paste its full address here.",
+    "callback_note": "If the browser shows an invalid_scope error or cannot load the page it returns to, paste that page's full address here.",
     "submit": "Submit callback URL",
     "cancel": "Cancel"
   },

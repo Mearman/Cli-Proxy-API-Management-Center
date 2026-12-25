@@ -814,6 +814,7 @@
     "search_empty": "Không có ánh xạ nào khớp"
   },
   "remote_mcp": {
+    "select": "Máy chủ cần đăng nhập",
     "title": "Tài khoản MCP từ xa",
     "empty": "Chưa có tài khoản nào đăng nhập.",
     "disabled": "Đã tắt",
@@ -826,7 +827,7 @@
     "open_link": "Mở trang cấp quyền",
     "copy_link": "Sao chép liên kết",
     "callback_label": "URL callback",
-    "callback_note": "Nếu trình duyệt ở máy khác với proxy, trang trả về sẽ không tải được: hãy dán địa chỉ đầy đủ của nó vào đây.",
+    "callback_note": "Nếu trình duyệt báo lỗi invalid_scope hoặc không tải được trang trả về, hãy dán địa chỉ đầy đủ của trang đó vào đây.",
     "submit": "Gửi URL callback",
     "cancel": "Hủy"
   },

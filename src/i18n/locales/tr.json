@@ -869,6 +869,7 @@
     "search_empty": "Aramayla Eşleşen Eşleme Yok"
   },
   "remote_mcp": {
+    "select": "Oturum açılacak sunucular",
     "title": "Uzak MCP hesapları",
     "empty": "Oturum açmış hesap yok.",
     "disabled": "Devre dışı",
@@ -881,7 +882,7 @@
     "open_link": "İzin sayfasını aç",
     "copy_link": "Bağlantıyı kopyala",
     "callback_label": "Geri çağırma URL'si",
-    "callback_note": "Tarayıcı vekil sunucudan farklı bir makinedeyse dönülen sayfa yüklenmez: tam adresini buraya yapıştırın.",
+    "callback_note": "Tarayıcı invalid_scope hatası gösterirse veya dönülen sayfayı yükleyemezse, o sayfanın tam adresini buraya yapıştırın.",
     "submit": "Geri çağırma URL'sini gönder",
     "cancel": "İptal"
   },

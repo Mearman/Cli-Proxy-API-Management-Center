@@ -33,6 +33,9 @@ export function RemoteMcpSection() {
   const [pending, setPending] = useState<(RemoteMcpConsent & { oauth: string }) | null>(null);
   const [callback, setCallback] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [excluded, setExcluded] = useState<Record<string, string[]>>({});
+  // Kept on the page, not only in a toast, because it says what to deselect.
+  const [failure, setFailure] = useState('');
 
   const fail = useCallback(
     (error: unknown) => notify(getErrorMessage(error), 'error'),
@@ -78,7 +81,7 @@ export function RemoteMcpSection() {
         }
         setPending(null);
         if (answer.status === 'error') {
-          fail(answer.error);
+          setFailure(answer.error ?? '');
           return;
         }
         notify(t('remote_mcp.signed_in'), 'success');
@@ -105,8 +108,14 @@ export function RemoteMcpSection() {
   const signIn = async (oauth: string) => {
     setStarting(oauth);
     setCallback('');
+    setFailure('');
+    const skipped = excluded[oauth] ?? [];
+    const servers =
+      overview.signIn
+        .find((server) => server.oauth === oauth)
+        ?.servers.filter((name) => !skipped.includes(name)) ?? [];
     try {
-      setPending({ ...(await remoteMcpApi.signIn(oauth)), oauth });
+      setPending({ ...(await remoteMcpApi.signIn(oauth, servers)), oauth });
     } catch (error: unknown) {
       fail(error);
     } finally {
@@ -117,7 +126,8 @@ export function RemoteMcpSection() {
   const submit = async () => {
     setSubmitting(true);
     try {
-      await remoteMcpApi.submitCallback(callback.trim());
+      if (!pending) return;
+      await remoteMcpApi.submitCallback(pending.state, callback.trim());
       setCallback('');
     } catch (error: unknown) {
       fail(error);
@@ -141,9 +151,26 @@ export function RemoteMcpSection() {
         checks={checks}
         checking={checking}
         busy={starting ?? pending?.oauth}
+        excluded={excluded}
+        onToggle={(oauth, name) =>
+          setExcluded((all) => {
+            const skipped = all[oauth] ?? [];
+            return {
+              ...all,
+              [oauth]: skipped.includes(name)
+                ? skipped.filter((other) => other !== name)
+                : [...skipped, name],
+            };
+          })
+        }
         onSignIn={(oauth) => void signIn(oauth)}
         onCheck={(account: RemoteMcpAccount) => void check(account.credentialId)}
       />
+      {failure && (
+        <p className={styles.warning} role="alert">
+          {failure}
+        </p>
+      )}
       {pending && (
         <div className={styles.pending}>
           {pending.warnings.map((warning) => (

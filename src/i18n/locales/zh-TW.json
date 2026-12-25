@@ -862,6 +862,7 @@
     "search_empty": "沒有符合的對應"
   },
   "remote_mcp": {
+    "select": "要登入的伺服器",
     "title": "遠端 MCP 帳號",
     "empty": "尚未登入任何帳號。",
     "disabled": "已停用",
@@ -874,7 +875,7 @@
     "open_link": "開啟授權頁面",
     "copy_link": "複製連結",
     "callback_label": "回呼 URL",
-    "callback_note": "如果瀏覽器與代理不在同一台機器上，返回的頁面將無法載入：請在此貼上其完整網址。",
+    "callback_note": "如果瀏覽器顯示 invalid_scope 錯誤，或無法載入返回的頁面，請在此貼上該頁面的完整網址。",
     "submit": "提交回呼 URL",
     "cancel": "取消"
   },

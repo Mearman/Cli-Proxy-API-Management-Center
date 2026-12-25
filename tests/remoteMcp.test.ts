@@ -6,7 +6,15 @@ import '@/i18n';
 import { normalizeRemoteMcpOverview } from '@/services/api/remoteMcp';
 
 const response = {
-  sign_in: [{ oauth: 'google', servers: ['gmail'], ready: false, variables: ['CLIENT_ID'] }],
+  sign_in: [
+    {
+      oauth: 'google',
+      servers: ['chat', 'gmail'],
+      account_dependent: { chat: 'needs a Workspace account' },
+      ready: false,
+      variables: ['CLIENT_ID'],
+    },
+  ],
   accounts: [
     {
       credential_id: 'mcp-google-a.json',
@@ -33,6 +41,8 @@ describe('remote MCP accounts', () => {
         overview: normalizeRemoteMcpOverview(response),
         checks: { 'mcp-google-a.json': [{ server: 'gmail', result: 'ok (called list_labels)' }] },
         checking: [],
+        excluded: { google: ['chat'] },
+        onToggle: () => {},
         onSignIn: () => {},
         onCheck: () => {},
       })
@@ -41,5 +51,7 @@ describe('remote MCP accounts', () => {
     expect(html).toContain('ok (called list_labels)');
     expect(html).toContain('CLIENT_ID');
     expect(html).toContain('disabled=""');
+    expect(html).toContain('needs a Workspace account');
+    expect(html.match(/checked=""/g)).toHaveLength(1);
   });
 });

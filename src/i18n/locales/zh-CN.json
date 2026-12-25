@@ -862,6 +862,7 @@
     "search_empty": "没有匹配的映射"
   },
   "remote_mcp": {
+    "select": "要登录的服务器",
     "title": "远程 MCP 账号",
     "empty": "尚未登录任何账号。",
     "disabled": "已禁用",
@@ -874,7 +875,7 @@
     "open_link": "打开授权页面",
     "copy_link": "复制链接",
     "callback_label": "回调 URL",
-    "callback_note": "如果浏览器与代理不在同一台机器上，返回的页面将无法加载：请在此粘贴其完整地址。",
+    "callback_note": "如果浏览器显示 invalid_scope 错误，或无法加载返回的页面，请在此粘贴该页面的完整地址。",
     "submit": "提交回调 URL",
     "cancel": "取消"
   },
