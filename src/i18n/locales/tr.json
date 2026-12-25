@@ -868,6 +868,23 @@
     "search_alias_placeholder": "Model veya Takma Ad Ara",
     "search_empty": "Aramayla Eşleşen Eşleme Yok"
   },
+  "remote_mcp": {
+    "title": "Uzak MCP hesapları",
+    "empty": "Oturum açmış hesap yok.",
+    "disabled": "Devre dışı",
+    "check": "Sunucuları denetle",
+    "servers": "Sunucular: {{servers}}",
+    "not_consented": "İzin verilmedi: {{servers}}. Eklemek için aynı hesapla yeniden oturum açın.",
+    "sign_in": "{{provider}} ile oturum aç",
+    "not_ready": "Vekil sunucuda OAuth istemcisi yok. Hizmette {{variables}} değişkenlerini ayarlayın.",
+    "signed_in": "Oturum açıldı",
+    "open_link": "İzin sayfasını aç",
+    "copy_link": "Bağlantıyı kopyala",
+    "callback_label": "Geri çağırma URL'si",
+    "callback_note": "Tarayıcı vekil sunucudan farklı bir makinedeyse dönülen sayfa yüklenmez: tam adresini buraya yapıştırın.",
+    "submit": "Geri çağırma URL'sini gönder",
+    "cancel": "İptal"
+  },
   "auth_login": {
     "devin_oauth_cancel": "Devin Girişini İptal Et",
     "devin_oauth_cancelled": "Devin Girişi İptal Edildi.",

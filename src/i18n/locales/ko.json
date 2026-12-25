@@ -868,6 +868,23 @@
     "search_alias_placeholder": "모델 또는 별칭 검색",
     "search_empty": "검색과 일치하는 매핑이 없습니다"
   },
+  "remote_mcp": {
+    "title": "원격 MCP 계정",
+    "empty": "로그인한 계정이 없습니다.",
+    "disabled": "비활성화됨",
+    "check": "서버 확인",
+    "servers": "서버: {{servers}}",
+    "not_consented": "동의하지 않음: {{servers}}. 추가하려면 같은 계정으로 다시 로그인하세요.",
+    "sign_in": "{{provider}}(으)로 로그인",
+    "not_ready": "프록시에 OAuth 클라이언트가 없습니다. 서비스에 {{variables}}를 설정하세요.",
+    "signed_in": "로그인됨",
+    "open_link": "동의 페이지 열기",
+    "copy_link": "링크 복사",
+    "callback_label": "콜백 URL",
+    "callback_note": "브라우저가 프록시와 다른 컴퓨터에 있으면 돌아온 페이지가 열리지 않습니다. 전체 주소를 여기에 붙여넣으세요.",
+    "submit": "콜백 URL 제출",
+    "cancel": "취소"
+  },
   "auth_login": {
     "devin_oauth_cancel": "Devin 로그인 취소",
     "devin_oauth_cancelled": "Devin 로그인이 취소되었습니다.",

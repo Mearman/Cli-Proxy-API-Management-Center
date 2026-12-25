@@ -1,0 +1,59 @@
+.section,
+.pending {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.section {
+  margin-top: 8px;
+}
+
+.title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.accounts,
+.checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+
+  p {
+    margin: 6px 0 0;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.muted {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.warning {
+  margin: 0;
+  color: var(--warning-color, var(--text-secondary));
+}

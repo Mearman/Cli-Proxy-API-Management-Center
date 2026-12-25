@@ -813,6 +813,23 @@
     "search_alias_placeholder": "Tìm model hoặc bí danh",
     "search_empty": "Không có ánh xạ nào khớp"
   },
+  "remote_mcp": {
+    "title": "Tài khoản MCP từ xa",
+    "empty": "Chưa có tài khoản nào đăng nhập.",
+    "disabled": "Đã tắt",
+    "check": "Kiểm tra máy chủ",
+    "servers": "Máy chủ: {{servers}}",
+    "not_consented": "Chưa được cấp quyền: {{servers}}. Đăng nhập lại cùng tài khoản để thêm.",
+    "sign_in": "Đăng nhập bằng {{provider}}",
+    "not_ready": "Proxy không có OAuth client. Hãy đặt {{variables}} cho dịch vụ.",
+    "signed_in": "Đã đăng nhập",
+    "open_link": "Mở trang cấp quyền",
+    "copy_link": "Sao chép liên kết",
+    "callback_label": "URL callback",
+    "callback_note": "Nếu trình duyệt ở máy khác với proxy, trang trả về sẽ không tải được: hãy dán địa chỉ đầy đủ của nó vào đây.",
+    "submit": "Gửi URL callback",
+    "cancel": "Hủy"
+  },
   "auth_login": {
     "recommended_provider_section": "Provider đề xuất",
     "recommended_provider_badge": "Provider đề xuất",

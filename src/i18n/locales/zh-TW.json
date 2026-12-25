@@ -861,6 +861,23 @@
     "search_alias_placeholder": "搜尋模型或別名",
     "search_empty": "沒有符合的對應"
   },
+  "remote_mcp": {
+    "title": "遠端 MCP 帳號",
+    "empty": "尚未登入任何帳號。",
+    "disabled": "已停用",
+    "check": "檢查伺服器",
+    "servers": "伺服器：{{servers}}",
+    "not_consented": "未授權：{{servers}}。請用同一帳號重新登入以新增。",
+    "sign_in": "使用 {{provider}} 登入",
+    "not_ready": "代理沒有 OAuth 用戶端。請在服務上設定 {{variables}}。",
+    "signed_in": "已登入",
+    "open_link": "開啟授權頁面",
+    "copy_link": "複製連結",
+    "callback_label": "回呼 URL",
+    "callback_note": "如果瀏覽器與代理不在同一台機器上，返回的頁面將無法載入：請在此貼上其完整網址。",
+    "submit": "提交回呼 URL",
+    "cancel": "取消"
+  },
   "auth_login": {
     "devin_oauth_cancel": "取消 Devin 登入",
     "devin_oauth_cancelled": "已取消 Devin 登入。",

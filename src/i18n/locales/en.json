@@ -868,6 +868,23 @@
     "search_alias_placeholder": "Search models or aliases",
     "search_empty": "No mappings match your search"
   },
+  "remote_mcp": {
+    "title": "Remote MCP accounts",
+    "empty": "No account is signed in.",
+    "disabled": "Disabled",
+    "check": "Check servers",
+    "servers": "Servers: {{servers}}",
+    "not_consented": "Not consented: {{servers}}. Sign the same account in again to add them.",
+    "sign_in": "Sign in with {{provider}}",
+    "not_ready": "The proxy does not have the OAuth client. Set {{variables}} on the service.",
+    "signed_in": "Signed in",
+    "open_link": "Open the consent page",
+    "copy_link": "Copy link",
+    "callback_label": "Callback URL",
+    "callback_note": "If the browser is on another machine than the proxy, the page it returns to will not load: paste its full address here.",
+    "submit": "Submit callback URL",
+    "cancel": "Cancel"
+  },
   "auth_login": {
     "devin_oauth_cancel": "Cancel Devin Login",
     "devin_oauth_cancelled": "Devin login cancelled.",

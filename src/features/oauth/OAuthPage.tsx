@@ -7,6 +7,7 @@ import iconVertex from '@/assets/icons/vertex.svg';
 import iconCodex from '@/assets/icons/codex.svg';
 import { KIMI_DISPLAY_NAME } from '@/features/providers/kimi';
 import { OAuthHeader } from './components/OAuthHeader';
+import { RemoteMcpSection } from './components/RemoteMcpSection';
 import { LoginProxyField } from './components/LoginProxyField';
 import { ProviderTile } from './components/ProviderTile';
 import { SponsorCard, type SponsorCardSite } from './components/SponsorCard';
@@ -238,6 +239,8 @@ export function OAuthPage() {
           />
         </div>
       </section>
+
+      <RemoteMcpSection key={apiBase} />
 
       {dialogCard && (
         <OAuthFlowDialog
