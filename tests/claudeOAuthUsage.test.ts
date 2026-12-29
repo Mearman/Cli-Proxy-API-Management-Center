@@ -382,7 +382,12 @@ describe('Claude quota usage reads', () => {
           maxPeriodHours: 14 * 24,
         }).anchorMs
       ).toBe(Date.parse('2026-10-15T09:00:00Z'));
-      expect(post).toHaveBeenCalledTimes(2);
+      // Usage, profile, then the cooldown reconcile.
+      expect(post.mock.calls.map(([path]) => path)).toEqual([
+        '/requests/api-call',
+        '/requests/api-call',
+        '/routing/cooldown/reconcile',
+      ]);
       store.setClaudeQuota((previous) => previous);
       expect(CLAUDE_CONFIG.storeSelector(useQuotaStore.getState())[file.name]).toBe(state);
     } finally {
