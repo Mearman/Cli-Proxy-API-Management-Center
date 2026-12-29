@@ -3,6 +3,8 @@
  * React-free and SCSS-free so fixture tests can consume the data layer directly.
  */
 
+import { authFilesApi } from '@/services/api/authFiles';
+import { triggerHeaderRefresh } from '@/hooks/useHeaderRefresh';
 import type { TFunction } from 'i18next';
 import type {
   AuthFileItem,
@@ -258,6 +260,9 @@ const fetchClaudeQuota = async (file: AuthFileItem, t: TFunction): Promise<Claud
   if (!snapshot) {
     throw new Error(t('claude_quota.empty_windows'));
   }
+  // The server decides from its own usage read; a server without the endpoint must not fail the display.
+  const reconciled = await authFilesApi.reconcileCooldown(authIndex).catch(() => null);
+  if (reconciled?.cleared) void triggerHeaderRefresh();
   const dollarWindows = snapshot.dollarWindows;
   // Full dollar balances get their own amount/reset rows, not a second plan meter.
   const windows = buildClaudeQuotaWindows(payload, t).filter(

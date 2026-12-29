@@ -636,6 +636,12 @@ export const authFilesApi = {
       auth_index: authIndex,
     }),
 
+  /** Asks the server to lift a credential_quota cooldown if upstream usage shows headroom. */
+  reconcileCooldown: (authIndex: string) =>
+    apiClient.post<{ cleared: boolean }>('/routing/cooldown/reconcile', {
+      auth_index: authIndex,
+    }),
+
   uploadFiles: async (files: File[]): Promise<AuthFileBatchUploadResult> => {
     const requestedNames = files.map((file) => file.name);
     if (requestedNames.length === 0) {
