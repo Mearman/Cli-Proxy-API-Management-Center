@@ -80,6 +80,10 @@ export function useModelDiscovery(args: UseModelDiscoveryArgs): UseModelDiscover
   const available = isModelDiscoveryBrand(brand);
   const [state, setState] = useState(idle);
   const revision = useRef(0);
+  /** Makes any in-flight request's answer obsolete. */
+  const supersede = useCallback(() => {
+    revision.current++;
+  }, []);
 
   const fetch = useCallback(async () => {
     if (!available) return;
@@ -219,10 +223,8 @@ export function useModelDiscovery(args: UseModelDiscoveryArgs): UseModelDiscover
 
   useLayoutEffect(() => {
     reset();
-    return () => {
-      revision.current++;
-    };
-  }, [inputSignature, reset]);
+    return supersede;
+  }, [inputSignature, reset, supersede]);
 
   return { available, ...state, fetch, reset };
 }
