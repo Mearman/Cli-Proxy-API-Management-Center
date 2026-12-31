@@ -54,6 +54,8 @@ test('downloads the selected credential and passes only its GitHub token to the 
   expect(COPILOT_CONFIG.buildSuccessState(data)).toEqual({
     status: 'success',
     data: { remaining: 1150.9, entitlement: 20000, percentRemaining: 5.7 },
+    observedAt: expect.any(String) as unknown as string,
+    stale: false,
   });
 });
 

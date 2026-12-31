@@ -130,6 +130,7 @@ export const useAuthStore = create<AuthStoreState>()(
           });
           useConfigStore.getState().clearCache();
           useModelsStore.getState().clearCache();
+          useQuotaStore.getState().detachQuotaHistory();
           useQuotaStore.getState().clearQuotaCache();
           useQuotaStore.getState().clearCodexCreditOverageOperations();
 
@@ -181,6 +182,7 @@ export const useAuthStore = create<AuthStoreState>()(
         apiClient.setConfig({ apiBase: '', managementKey: '' }, { newSession: true });
         useConfigStore.getState().clearCache();
         useModelsStore.getState().clearCache();
+        useQuotaStore.getState().detachQuotaHistory();
         useQuotaStore.getState().clearQuotaCache();
         useQuotaStore.getState().clearCodexCreditOverageOperations();
         set({

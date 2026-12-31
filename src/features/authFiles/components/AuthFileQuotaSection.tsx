@@ -119,7 +119,8 @@ export function AuthFileQuotaSection(props: AuthFileQuotaSectionProps) {
   // Idle state already renders a clickable "click to refresh" prompt; only offer the
   // explicit refresh button once quota has been requested so it can be refreshed again.
   const showRefreshQuotaAction = quotaStatus !== 'idle';
-  const showResetQuotaAction = quota !== undefined && Boolean(adapter.canResetQuota?.(quota));
+  const showResetQuotaAction =
+    quota !== undefined && !quota.stale && Boolean(adapter.canResetQuota?.(quota));
   const resetQuotaAction =
     adapter.resetQuota && showResetQuotaAction ? (
       <Button

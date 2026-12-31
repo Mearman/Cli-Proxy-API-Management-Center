@@ -39,7 +39,7 @@ export function useCodexCreditOverage(
   const [feedback, setFeedback] = useState<CodexCreditOverageFeedback | null>(null);
   const inFlight = useRef(false);
 
-  const key = quota?.status === 'success' ? codexCreditOverageKey(file) : null;
+  const key = quota?.status === 'success' && !quota.stale ? codexCreditOverageKey(file) : null;
   const visible = key !== null && normalizeAuthIndex(file['auth_index'] ?? file.authIndex) !== null;
   // While the dialog is open it keeps following the account it was opened for.
   const activeKey = open && context ? context.key : key;

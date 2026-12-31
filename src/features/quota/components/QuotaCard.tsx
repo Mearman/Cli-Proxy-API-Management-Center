@@ -97,7 +97,7 @@ export function QuotaCard(props: QuotaCardProps) {
   const iconSrc = getAuthFileIcon(providerType, resolvedTheme);
   const typeLabel = getTypeLabel(t, providerType);
   // Claude banked resets join the plan chip row; their expiry list follows it.
-  const showClaudeReset = entry.type === 'claude' && status === 'success';
+  const showClaudeReset = entry.type === 'claude' && status === 'success' && !quota?.stale;
   const claudePlanItems = showClaudeReset ? (
     <span className={quotaClasses.codexPlanItem}>
       <span className={quotaClasses.codexPlanLabel}>{t('claude_reset.remaining')}</span>
@@ -132,6 +132,7 @@ export function QuotaCard(props: QuotaCardProps) {
     status === 'success' &&
     Boolean(adapter.resetQuota) &&
     quota !== undefined &&
+    !quota.stale &&
     Boolean(adapter.canResetQuota?.(quota));
 
   return (

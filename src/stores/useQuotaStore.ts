@@ -42,6 +42,7 @@ type CachedQuota = RetainedQuota & {
   status: string;
   error?: string;
   errorStatus?: number;
+  validation?: { url?: string };
 };
 
 const historyStorageKey = (scope: string) => `cli-proxy-quota-history:${scope}`;
@@ -77,6 +78,7 @@ const serialiseQuotaHistory = (state: QuotaStoreState): string =>
                 stale: true,
                 error: undefined,
                 errorStatus: undefined,
+                validation: undefined,
               },
             ])
         ),
@@ -100,6 +102,8 @@ const retainQuota = <T extends CachedQuota>(
       status: quota.status,
       error: quota.error,
       errorStatus: quota.errorStatus,
+      // Belongs to the latest failure, so an earlier one must not linger.
+      validation: quota.validation,
       stale: quota.status === 'error' || last.stale,
     };
   }
@@ -145,6 +149,8 @@ interface QuotaStoreState {
   clearQuotaCache: (names?: string[]) => void;
   /** Server whose history is being recorded; null while no session is bound. */
   historyScope: string | null;
+  /** Stop recording, so a following clear keeps the saved history (login and logout). */
+  detachQuotaHistory: () => void;
   /** Load `scope`'s last successful reads as stale entries, then keep them saved. */
   restoreQuotaHistory: (scope: string) => void;
 }
@@ -240,6 +246,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
     set((state) => ({
       xaiQuota: retainQuota(state.xaiQuota, resolveUpdater(updater, state.xaiQuota)),
     })),
+  detachQuotaHistory: () => set({ historyScope: null }),
   restoreQuotaHistory: (scope) =>
     set((state) => {
       const history = readQuotaHistory(scope);
@@ -283,8 +290,6 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
       }
       return {
         cacheGeneration: state.cacheGeneration + 1,
-        // Detach first, so emptying the caches does not erase the saved history.
-        historyScope: null,
         fileGenerations: {},
         antigravityQuota: {},
         claudeQuota: {},
