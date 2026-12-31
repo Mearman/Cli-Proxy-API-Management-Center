@@ -535,6 +535,7 @@
     "balance_reset": "Đặt lại",
     "balance_reset_unknown": "Không được cung cấp",
     "stale_snapshot": "Làm mới thất bại. Hiển thị lần kiểm tra thành công gần nhất: {{time}}",
+    "saved_snapshot": "Đã lưu từ lần kiểm tra thành công gần nhất: {{time}}",
     "plan_label": "Gói",
     "plan_unknown": "Không rõ",
     "plan_free": "Miễn phí",

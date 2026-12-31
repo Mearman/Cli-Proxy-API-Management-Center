@@ -1,3 +1,4 @@
+import { QuotaStaleNotice } from '@/features/quota/components/QuotaStaleNotice';
 import { QuotaErrorMessage } from '@/features/quota/components/QuotaErrorMessage';
 import { useCallback } from 'react';
 import { useQuotaActions } from '@/features/quota/hooks/useQuotaActions';
@@ -8,7 +9,7 @@ import {
   useNotificationStore,
   useQuotaStore,
 } from '@/stores';
-import type { AuthFileItem, ClaudeQuotaState } from '@/types';
+import type { AuthFileItem } from '@/types';
 import { getStatusFromError } from '@/utils/quota';
 import { getQuotaCacheKey } from '@/utils/quota/identity';
 import { isRuntimeOnlyAuthFile, type QuotaProviderType } from '@/features/authFiles/constants';
@@ -16,7 +17,6 @@ import { Button } from '@/components/ui/Button';
 import { IconRefreshCw } from '@/components/ui/icons';
 import { bindQuotaClasses } from '@/features/quota/types';
 import { QUOTA_ADAPTERS, type QuotaCardState } from '@/features/quota/providers';
-import { hasClaudeUsageData } from '@/features/quota/providers/claude/data';
 import styles from './AuthFileQuota.module.scss';
 
 /** Bind the auth-file host's compact styles to the quota rendering contract. */
@@ -59,8 +59,7 @@ export function AuthFileQuotaSection(props: AuthFileQuotaSectionProps) {
     if (quotaType === 'xai') return state.xaiQuota[cacheKey] as QuotaCardState | undefined;
     return assertNever(quotaType);
   });
-  const retainedClaudeUsage =
-    quotaType === 'claude' && hasClaudeUsageData(quota as ClaudeQuotaState | undefined);
+  const retainedUsage = Boolean(quota?.observedAt);
 
   const updateQuotaState = useQuotaStore(
     (state) => state[adapter.storeSetter] as unknown as QuotaMapUpdater
@@ -158,12 +157,15 @@ export function AuthFileQuotaSection(props: AuthFileQuotaSectionProps) {
         <div className={styles.quotaError}>
           <QuotaErrorMessage quota={quota} i18nPrefix={adapter.i18nPrefix} />
         </div>
-      ) : quota && !retainedClaudeUsage ? (
+      ) : quota && !retainedUsage ? (
         <adapter.Body quota={quota} classes={compactQuotaClasses} />
-      ) : !retainedClaudeUsage ? (
+      ) : !retainedUsage ? (
         <div className={styles.quotaMessage}>{t(`${adapter.i18nPrefix}.idle`)}</div>
       ) : null}
-      {retainedClaudeUsage && quota && <adapter.Body quota={quota} classes={compactQuotaClasses} />}
+      {quota?.stale && quotaType !== 'claude' && (
+        <QuotaStaleNotice quota={quota} className={compactQuotaClasses.codexResetCreditsError} />
+      )}
+      {retainedUsage && quota && <adapter.Body quota={quota} classes={compactQuotaClasses} />}
       {(showRefreshQuotaAction || resetQuotaAction) && (
         <div className={styles.quotaCardActions}>
           {resetQuotaAction}

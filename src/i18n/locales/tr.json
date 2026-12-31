@@ -535,6 +535,7 @@
     "balance_reset": "Sıfırlanır",
     "balance_reset_unknown": "Sağlanmadı",
     "stale_snapshot": "Yenileme Başarısız. Son Başarılı Kontrol Gösteriliyor: {{time}}",
+    "saved_snapshot": "Son başarılı kontrolden kaydedildi: {{time}}",
     "plan_label": "Plan",
     "plan_unknown": "Bilinmiyor",
     "plan_free": "Ücretsiz",

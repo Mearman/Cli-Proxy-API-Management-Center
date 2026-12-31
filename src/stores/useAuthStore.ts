@@ -152,6 +152,8 @@ export const useAuthStore = create<AuthStoreState>()(
             throw new DOMException('The management connection changed.', 'AbortError');
           }
 
+          useQuotaStore.getState().restoreQuotaHistory(apiBase);
+
           // 登录成功
           set({
             isAuthenticated: true,

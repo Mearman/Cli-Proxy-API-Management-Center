@@ -386,7 +386,7 @@ export interface TimelineLaneInput {
   name: string;
   displayName: string;
   provider: QuotaProviderType;
-  quota: { status?: string } | undefined;
+  quota: { status?: string; observedAt?: string | null } | undefined;
   /**
    * Longest window period worth drawing, in hours — normally the visible span.
    * A window longer than the whole view can't show a boundary, and a much
@@ -402,7 +402,10 @@ export function buildTimelineLanes(
   input: TimelineLaneInput,
   groupLabelFor: (label: string) => string = (label) => label
 ): TimelineLane[] {
-  if (input.provider !== 'antigravity' || input.quota?.status !== 'success') {
+  if (
+    input.provider !== 'antigravity' ||
+    (input.quota?.status !== 'success' && !input.quota?.observedAt)
+  ) {
     return [buildTimelineLane(input)];
   }
 
@@ -449,7 +452,7 @@ export function buildTimelineLane(input: TimelineLaneInput): TimelineLane {
     resetCredits: [],
   };
 
-  if (!quota || quota.status !== 'success') return empty;
+  if (!quota || (quota.status !== 'success' && !quota.observedAt)) return empty;
 
   if (provider === 'claude' || provider === 'codex') {
     const windows = ((quota as { windows?: WindowLike[] }).windows ?? []).filter(

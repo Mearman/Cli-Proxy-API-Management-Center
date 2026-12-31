@@ -2,6 +2,7 @@
  * Claude plan windows, extra usage, and separate read-only dollar balances.
  */
 
+import { QuotaStaleNotice } from '../../components/QuotaStaleNotice';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ClaudeQuotaState } from '@/types';
@@ -61,13 +62,7 @@ export function ClaudeQuotaBody({
 
   return (
     <>
-      {quota.stale && (
-        <div role="status" className={classes.codexResetCreditsError}>
-          {t('claude_quota.stale_snapshot', {
-            time: quota.observedAt ? new Date(quota.observedAt).toLocaleString(language) : '--',
-          })}
-        </div>
-      )}
+      <QuotaStaleNotice quota={quota} className={classes.codexResetCreditsError} />
       {(planType || planItems) && (
         <div className={classes.codexPlan}>
           {planType && (

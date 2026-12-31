@@ -248,7 +248,12 @@ export const XAI_CONFIG: QuotaProviderData<XaiQuotaState, XaiBillingSummary> = {
   storeSelector: (state) => state.xaiQuota,
   storeSetter: 'setXaiQuota',
   buildLoadingState: () => ({ status: 'loading', billing: null }),
-  buildSuccessState: (billing) => ({ status: 'success', billing }),
+  buildSuccessState: (billing) => ({
+    status: 'success',
+    billing,
+    observedAt: new Date().toISOString(),
+    stale: false,
+  }),
   buildErrorState: (message, status) => ({
     status: 'error',
     billing: null,

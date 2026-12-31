@@ -213,13 +213,19 @@ export interface ClaudeQuotaWindow {
   periodHours?: number | null;
 }
 
-export interface ClaudeQuotaState {
+/** Set on every successful read, and carried over when a later read fails. */
+export interface RetainedQuota {
+  /** ISO time of the last successful read. */
+  observedAt?: string | null;
+  /** The values are from `observedAt`, not from the latest attempt. */
+  stale?: boolean;
+}
+
+export interface ClaudeQuotaState extends RetainedQuota {
   status: 'idle' | 'loading' | 'success' | 'error';
   windows: ClaudeQuotaWindow[];
   extraUsage?: ClaudeExtraUsage | null;
   dollarWindows?: ClaudeDollarWindow[];
-  observedAt?: string | null;
-  stale?: boolean;
   planType?: string | null;
   error?: string;
   errorStatus?: number;
@@ -260,7 +266,7 @@ export interface AntigravityQuotaBucket {
   periodHours?: number | null;
 }
 
-export interface AntigravityQuotaState {
+export interface AntigravityQuotaState extends RetainedQuota {
   validation?: { url?: string };
   status: 'idle' | 'loading' | 'success' | 'error';
   groups: AntigravityQuotaGroup[];
@@ -299,7 +305,7 @@ export interface CodexQuotaWindow {
   periodHours?: number | null;
 }
 
-export interface CodexQuotaState {
+export interface CodexQuotaState extends RetainedQuota {
   status: 'idle' | 'loading' | 'success' | 'error';
   windows: CodexQuotaWindow[];
   planType?: string | null;
@@ -345,7 +351,7 @@ export interface DevinQuotaData {
   planEndMs: number | null;
 }
 
-export interface DevinQuotaState extends DevinQuotaData {
+export interface DevinQuotaState extends DevinQuotaData, RetainedQuota {
   status: 'idle' | 'loading' | 'success' | 'error';
   error?: string;
   errorStatus?: number;
@@ -358,7 +364,7 @@ export interface CopilotQuotaData {
   percentRemaining: number;
 }
 
-export interface CopilotQuotaState {
+export interface CopilotQuotaState extends RetainedQuota {
   status: 'idle' | 'loading' | 'success' | 'error';
   data?: CopilotQuotaData;
   error?: string;
@@ -381,7 +387,7 @@ export interface MetaQuotaData {
   windows: MetaQuotaWindow[];
 }
 
-export interface MetaQuotaState {
+export interface MetaQuotaState extends RetainedQuota {
   status: 'idle' | 'loading' | 'success' | 'error';
   data?: MetaQuotaData;
   error?: string;
@@ -455,7 +461,7 @@ export interface KimiQuotaRow {
   periodHours?: number | null;
 }
 
-export interface KimiQuotaState {
+export interface KimiQuotaState extends RetainedQuota {
   status: 'idle' | 'loading' | 'success' | 'error';
   rows: KimiQuotaRow[];
   /** Official user_level_name from /me; absent for unavailable account information. */
@@ -551,7 +557,7 @@ export interface XaiBillingSummary {
   periodHours?: number | null;
 }
 
-export interface XaiQuotaState {
+export interface XaiQuotaState extends RetainedQuota {
   status: 'idle' | 'loading' | 'success' | 'error';
   billing: XaiBillingSummary | null;
   error?: string;

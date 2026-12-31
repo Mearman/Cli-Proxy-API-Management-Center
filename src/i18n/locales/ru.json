@@ -518,6 +518,7 @@
     "balance_reset": "Сброс",
     "balance_reset_unknown": "Не указан",
     "stale_snapshot": "Не удалось обновить. Последняя успешная проверка: {{time}}",
+    "saved_snapshot": "Сохранено с последней успешной проверки: {{time}}",
     "plan_label": "План",
     "plan_unknown": "Неизвестно",
     "plan_free": "Free",

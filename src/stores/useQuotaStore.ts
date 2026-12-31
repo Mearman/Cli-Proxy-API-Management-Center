@@ -3,6 +3,7 @@
  */
 
 import { create } from 'zustand';
+import { optionalLocalStorage } from '@/services/storage/optionalLocalStorage';
 import { getQuotaCacheFileName } from '@/utils/quota/identity';
 import type {
   AntigravityQuotaState,
@@ -16,10 +17,94 @@ import type {
   GoogleUltraQuotaState,
   MetaQuotaState,
   PluginQuotaState,
+  RetainedQuota,
   XaiQuotaState,
 } from '@/types';
 
 type QuotaUpdater<T> = T | ((prev: T) => T);
+
+const QUOTA_MAP_KEYS = [
+  'antigravityQuota',
+  'claudeQuota',
+  'codexQuota',
+  'devinQuota',
+  'kimiQuota',
+  'copilotQuota',
+  'googleUltraQuota',
+  'metaQuota',
+  'pluginQuota',
+  'xaiQuota',
+] as const;
+
+type QuotaHistory = Partial<Pick<QuotaStoreState, (typeof QUOTA_MAP_KEYS)[number]>>;
+
+type CachedQuota = RetainedQuota & {
+  status: string;
+  error?: string;
+  errorStatus?: number;
+};
+
+const historyStorageKey = (scope: string) => `cli-proxy-quota-history:${scope}`;
+
+const readQuotaHistory = (scope: string): QuotaHistory => {
+  const raw = optionalLocalStorage.getItem(historyStorageKey(scope));
+  if (!raw) return {};
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    // Only this module writes the key, so an object has the shape it was saved with.
+    return typeof parsed === 'object' && parsed !== null ? (parsed as QuotaHistory) : {};
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    optionalLocalStorage.removeItem(historyStorageKey(scope));
+    return {};
+  }
+};
+
+/** Only successful reads are saved; they restore as stale, without the later failure. */
+const serialiseQuotaHistory = (state: QuotaStoreState): string =>
+  JSON.stringify(
+    Object.fromEntries(
+      QUOTA_MAP_KEYS.map((key) => [
+        key,
+        Object.fromEntries(
+          Object.entries<CachedQuota>(state[key])
+            .filter(([, quota]) => quota.observedAt)
+            .map(([name, quota]) => [
+              name,
+              {
+                ...quota,
+                status: 'success',
+                stale: true,
+                error: undefined,
+                errorStatus: undefined,
+              },
+            ])
+        ),
+      ])
+    )
+  );
+
+/** A loading or failed read keeps the values of the last successful one. */
+const retainQuota = <T extends CachedQuota>(
+  previous: Record<string, T>,
+  next: Record<string, T>
+): Record<string, T> => {
+  let retained = next;
+  for (const [key, quota] of Object.entries(next)) {
+    const last = previous[key];
+    if (!last?.observedAt || quota === last || quota.observedAt) continue;
+    if (quota.status !== 'loading' && quota.status !== 'error') continue;
+    if (retained === next) retained = { ...next };
+    retained[key] = {
+      ...last,
+      status: quota.status,
+      error: quota.error,
+      errorStatus: quota.errorStatus,
+      stale: quota.status === 'error' || last.stale,
+    };
+  }
+  return retained;
+};
 
 interface QuotaStoreState {
   cacheGeneration: number;
@@ -58,6 +143,10 @@ interface QuotaStoreState {
   setPluginQuota: (updater: QuotaUpdater<Record<string, PluginQuotaState>>) => void;
   setXaiQuota: (updater: QuotaUpdater<Record<string, XaiQuotaState>>) => void;
   clearQuotaCache: (names?: string[]) => void;
+  /** Server whose history is being recorded; null while no session is bound. */
+  historyScope: string | null;
+  /** Load `scope`'s last successful reads as stale entries, then keep them saved. */
+  restoreQuotaHistory: (scope: string) => void;
 }
 
 const resolveUpdater = <T>(updater: QuotaUpdater<T>, prev: T): T => {
@@ -69,6 +158,7 @@ const resolveUpdater = <T>(updater: QuotaUpdater<T>, prev: T): T => {
 
 export const useQuotaStore = create<QuotaStoreState>((set) => ({
   cacheGeneration: 0,
+  historyScope: null,
   fileGenerations: {},
   antigravityQuota: {},
   claudeQuota: {},
@@ -106,64 +196,59 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
   clearCodexCreditOverageOperations: () => set({ codexCreditOverageOperations: {} }),
   setAntigravityQuota: (updater) =>
     set((state) => ({
-      antigravityQuota: resolveUpdater(updater, state.antigravityQuota),
+      antigravityQuota: retainQuota(
+        state.antigravityQuota,
+        resolveUpdater(updater, state.antigravityQuota)
+      ),
     })),
   setClaudeQuota: (updater) =>
-    set((state) => {
-      const next = resolveUpdater(updater, state.claudeQuota);
-      let retained = next;
-      for (const [key, quota] of Object.entries(next)) {
-        const previous = state.claudeQuota[key];
-        if (
-          previous &&
-          quota !== previous &&
-          (quota.status === 'loading' || quota.status === 'error') &&
-          !quota.observedAt &&
-          (previous.observedAt ||
-            previous.windows.length ||
-            previous.extraUsage ||
-            previous.dollarWindows?.length)
-        ) {
-          if (retained === next) retained = { ...next };
-          retained[key] = {
-            ...quota,
-            windows: previous.windows,
-            extraUsage: previous.extraUsage,
-            dollarWindows: previous.dollarWindows,
-            observedAt: previous.observedAt,
-            planType: previous.planType,
-            stale: quota.status === 'error' || previous.stale,
-          };
-        }
-      }
-      return { claudeQuota: retained };
-    }),
+    set((state) => ({
+      claudeQuota: retainQuota(state.claudeQuota, resolveUpdater(updater, state.claudeQuota)),
+    })),
   setCodexQuota: (updater) =>
     set((state) => ({
-      codexQuota: resolveUpdater(updater, state.codexQuota),
+      codexQuota: retainQuota(state.codexQuota, resolveUpdater(updater, state.codexQuota)),
     })),
   setDevinQuota: (updater) =>
     set((state) => ({
-      devinQuota: resolveUpdater(updater, state.devinQuota),
+      devinQuota: retainQuota(state.devinQuota, resolveUpdater(updater, state.devinQuota)),
     })),
   setKimiQuota: (updater) =>
     set((state) => ({
-      kimiQuota: resolveUpdater(updater, state.kimiQuota),
+      kimiQuota: retainQuota(state.kimiQuota, resolveUpdater(updater, state.kimiQuota)),
     })),
   setCopilotQuota: (updater) =>
-    set((state) => ({ copilotQuota: resolveUpdater(updater, state.copilotQuota) })),
+    set((state) => ({
+      copilotQuota: retainQuota(state.copilotQuota, resolveUpdater(updater, state.copilotQuota)),
+    })),
   setGoogleUltraQuota: (updater) =>
-    set((state) => ({ googleUltraQuota: resolveUpdater(updater, state.googleUltraQuota) })),
+    set((state) => ({
+      googleUltraQuota: retainQuota(
+        state.googleUltraQuota,
+        resolveUpdater(updater, state.googleUltraQuota)
+      ),
+    })),
   setMetaQuota: (updater) =>
-    set((state) => ({ metaQuota: resolveUpdater(updater, state.metaQuota) })),
+    set((state) => ({
+      metaQuota: retainQuota(state.metaQuota, resolveUpdater(updater, state.metaQuota)),
+    })),
   setPluginQuota: (updater) =>
     set((state) => ({
-      pluginQuota: resolveUpdater(updater, state.pluginQuota),
+      pluginQuota: retainQuota(state.pluginQuota, resolveUpdater(updater, state.pluginQuota)),
     })),
   setXaiQuota: (updater) =>
     set((state) => ({
-      xaiQuota: resolveUpdater(updater, state.xaiQuota),
+      xaiQuota: retainQuota(state.xaiQuota, resolveUpdater(updater, state.xaiQuota)),
     })),
+  restoreQuotaHistory: (scope) =>
+    set((state) => {
+      const history = readQuotaHistory(scope);
+      const restored: Partial<QuotaStoreState> = { historyScope: scope };
+      for (const key of QUOTA_MAP_KEYS) {
+        Object.assign(restored, { [key]: { ...history[key], ...state[key] } });
+      }
+      return restored;
+    }),
   clearQuotaCache: (names) =>
     set((state) => {
       if (names) {
@@ -198,6 +283,8 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
       }
       return {
         cacheGeneration: state.cacheGeneration + 1,
+        // Detach first, so emptying the caches does not erase the saved history.
+        historyScope: null,
         fileGenerations: {},
         antigravityQuota: {},
         claudeQuota: {},
@@ -213,6 +300,12 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
       };
     }),
 }));
+
+useQuotaStore.subscribe((state, previous) => {
+  const scope = state.historyScope;
+  if (!scope || QUOTA_MAP_KEYS.every((key) => state[key] === previous[key])) return;
+  optionalLocalStorage.setItem(historyStorageKey(scope), serialiseQuotaHistory(state));
+});
 
 export const captureQuotaCacheGeneration = (name?: string) => {
   const { cacheGeneration, fileGenerations } = useQuotaStore.getState();

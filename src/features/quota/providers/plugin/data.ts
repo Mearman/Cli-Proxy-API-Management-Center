@@ -156,7 +156,12 @@ export const PLUGIN_CONFIG: QuotaProviderData<PluginQuotaState, PluginQuotaData>
   storeSelector: (state) => state.pluginQuota,
   storeSetter: 'setPluginQuota',
   buildLoadingState: () => ({ status: 'loading', groups: [], subscription: null, summary: [] }),
-  buildSuccessState: (data) => ({ status: 'success', ...data }),
+  buildSuccessState: (data) => ({
+    status: 'success',
+    ...data,
+    observedAt: new Date().toISOString(),
+    stale: false,
+  }),
   buildErrorState: (error, errorStatus) => ({
     status: 'error',
     groups: [],

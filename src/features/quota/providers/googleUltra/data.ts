@@ -84,6 +84,11 @@ export const GOOGLE_ULTRA_CONFIG: QuotaProviderData<GoogleUltraQuotaState, Data>
   storeSelector: (state) => state.googleUltraQuota,
   storeSetter: 'setGoogleUltraQuota',
   buildLoadingState: () => ({ status: 'loading', groups: [] }),
-  buildSuccessState: (data) => ({ status: 'success', ...data }),
+  buildSuccessState: (data) => ({
+    status: 'success',
+    ...data,
+    observedAt: new Date().toISOString(),
+    stale: false,
+  }),
   buildErrorState: (error, errorStatus) => ({ status: 'error', groups: [], error, errorStatus }),
 };

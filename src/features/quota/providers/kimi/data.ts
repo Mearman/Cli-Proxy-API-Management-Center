@@ -73,7 +73,12 @@ export const KIMI_CONFIG: QuotaProviderData<KimiQuotaState, KimiQuotaData> = {
   storeSelector: (state) => state.kimiQuota,
   storeSetter: 'setKimiQuota',
   buildLoadingState: () => ({ status: 'loading', rows: [] }),
-  buildSuccessState: (data) => ({ status: 'success', ...data }),
+  buildSuccessState: (data) => ({
+    status: 'success',
+    ...data,
+    observedAt: new Date().toISOString(),
+    stale: false,
+  }),
   buildErrorState: (message, status) => ({
     status: 'error',
     rows: [],

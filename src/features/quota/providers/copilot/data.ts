@@ -83,6 +83,11 @@ export const COPILOT_CONFIG: QuotaProviderData<CopilotQuotaState, CopilotQuotaDa
   storeSelector: (state) => state.copilotQuota,
   storeSetter: 'setCopilotQuota',
   buildLoadingState: () => ({ status: 'loading' }),
-  buildSuccessState: (data) => ({ status: 'success', data }),
+  buildSuccessState: (data) => ({
+    status: 'success',
+    data,
+    observedAt: new Date().toISOString(),
+    stale: false,
+  }),
   buildErrorState: (error, errorStatus) => ({ status: 'error', error, errorStatus }),
 };

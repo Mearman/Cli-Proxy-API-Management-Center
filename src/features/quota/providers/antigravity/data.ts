@@ -248,6 +248,8 @@ export const ANTIGRAVITY_CONFIG: QuotaProviderData<AntigravityQuotaState, Antigr
   }),
   buildSuccessState: (data) => ({
     status: 'success',
+    observedAt: new Date().toISOString(),
+    stale: false,
     groups: data.groups,
     subscription: data.subscription,
     serverTimeOffsetMs: data.serverTimeOffsetMs,

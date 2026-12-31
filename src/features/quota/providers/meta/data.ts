@@ -33,7 +33,12 @@ export const META_CONFIG: QuotaProviderData<MetaQuotaState, MetaQuotaData> = {
   storeSelector: (state) => state.metaQuota,
   storeSetter: 'setMetaQuota',
   buildLoadingState: () => ({ status: 'loading' }),
-  buildSuccessState: (data) => ({ status: 'success', data }),
+  buildSuccessState: (data) => ({
+    status: 'success',
+    data,
+    observedAt: new Date().toISOString(),
+    stale: false,
+  }),
   buildErrorState: (error, errorStatus) => ({
     status: 'error',
     error,

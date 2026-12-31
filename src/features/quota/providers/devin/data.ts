@@ -47,7 +47,12 @@ export const DEVIN_CONFIG: QuotaProviderData<DevinQuotaState, DevinQuotaData> = 
   storeSelector: (state) => state.devinQuota,
   storeSetter: 'setDevinQuota',
   buildLoadingState: () => ({ status: 'loading', ...emptyData() }),
-  buildSuccessState: (data) => ({ status: 'success', ...data }),
+  buildSuccessState: (data) => ({
+    status: 'success',
+    ...data,
+    observedAt: new Date().toISOString(),
+    stale: false,
+  }),
   buildErrorState: (error, errorStatus) => ({
     status: 'error',
     ...emptyData(),
