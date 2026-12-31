@@ -3,6 +3,8 @@
     "sign_in": "重新登录",
     "sign_in_required": "需要重新登录",
     "expired_sign_in_required": "已过期，需要重新登录",
+    "ends": "登录到期：{{date}}",
+    "ends_hint": "提供商会在此时间或提前几天结束登录，刷新不会延长。",
     "wrongCallback": "请粘贴本次登录的回调地址。",
     "sign_in_hint": "请在这里登录同一个账号。在其他机器或客户端登录不会更新此代理上的凭证。",
     "signed_in": "已重新登录"

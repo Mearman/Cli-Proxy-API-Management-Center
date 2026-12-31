@@ -3,6 +3,8 @@
     "sign_in": "Sign in again",
     "sign_in_required": "Sign-in required",
     "expired_sign_in_required": "Expired; sign in again",
+    "ends": "Sign-in ends {{date}}",
+    "ends_hint": "The provider ends the sign-in at this time, or a few days sooner. Refreshing does not extend it.",
     "wrongCallback": "Paste the callback URL from this sign-in attempt.",
     "sign_in_hint": "Sign in with the same account here. Signing in on another machine or client does not update this proxy.",
     "signed_in": "Signed in again"

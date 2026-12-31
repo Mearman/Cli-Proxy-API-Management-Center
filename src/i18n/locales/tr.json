@@ -3,6 +3,8 @@
     "sign_in": "Yeniden oturum aç",
     "sign_in_required": "Oturum açmak gerekiyor",
     "expired_sign_in_required": "Süre doldu; yeniden oturum açın",
+    "ends": "Oturum bitişi: {{date}}",
+    "ends_hint": "Sağlayıcı oturumu bu saatte veya birkaç gün önce sonlandırır. Yenileme süreyi uzatmaz.",
     "wrongCallback": "Bu oturum açma denemesinin geri çağrı adresini yapıştırın.",
     "sign_in_hint": "Aynı hesapla burada oturum açın. Başka bir makinede veya istemcide oturum açmak bu proxy’yi güncellemez.",
     "signed_in": "Yeniden oturum açıldı"

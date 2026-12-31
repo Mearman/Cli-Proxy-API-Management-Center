@@ -9,6 +9,10 @@ import type { AuthFileItem, CredentialRecovery } from '@/types/authFile';
 export const needsRecoverySignIn = (recovery: CredentialRecovery | undefined): boolean =>
   recovery?.requiresSignIn === true || recovery?.action === 'sign_in';
 
+/** Neither token of the credential works any more, so no request made with it can succeed. */
+export const signInHasEnded = (recovery: CredentialRecovery | undefined): boolean =>
+  needsRecoverySignIn(recovery) && recovery?.renewal === 'expired_sign_in_required';
+
 export const fileNeedsRecoverySignIn = (file: Pick<AuthFileItem, 'recovery'>) =>
   needsRecoverySignIn(file.recovery);
 

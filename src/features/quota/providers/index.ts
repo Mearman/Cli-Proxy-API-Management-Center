@@ -31,6 +31,7 @@ import { PLUGIN_CONFIG } from './plugin/data';
 import { PluginQuotaBody } from './plugin/PluginQuotaBody';
 import { XAI_CONFIG } from './xai/data';
 import { XaiQuotaBody } from './xai/XaiQuotaBody';
+import { recoverySignInLabel, signInHasEnded } from '@/features/authFiles/recoveryValue';
 
 /** 所有 provider 额度状态的公共骨架（各 *QuotaState 的结构子集）。 */
 export interface QuotaCardState extends RetainedQuota {
@@ -56,7 +57,19 @@ export interface QuotaAdapter {
   Body: ComponentType<QuotaBodyProps<QuotaCardState>>;
 }
 
-export const QUOTA_ADAPTERS: Record<QuotaProviderType, QuotaAdapter> = {
+/**
+ * A provider can only refuse a credential whose sign-in has ended, and some answer 429, which reads
+ * as a rate limit. State the real reason instead of asking.
+ */
+const refusingEndedSignIn = (adapter: QuotaAdapter): QuotaAdapter => ({
+  ...adapter,
+  fetchQuota: async (file, t) => {
+    if (signInHasEnded(file.recovery)) throw new Error(recoverySignInLabel(t, file.recovery));
+    return adapter.fetchQuota(file, t);
+  },
+});
+
+const ADAPTERS: Record<QuotaProviderType, QuotaAdapter> = {
   antigravity: {
     ...ANTIGRAVITY_CONFIG,
     Body: AntigravityQuotaBody,
@@ -71,6 +84,10 @@ export const QUOTA_ADAPTERS: Record<QuotaProviderType, QuotaAdapter> = {
   plugin: { ...PLUGIN_CONFIG, Body: PluginQuotaBody } as unknown as QuotaAdapter,
   xai: { ...XAI_CONFIG, Body: XaiQuotaBody } as unknown as QuotaAdapter,
 };
+
+export const QUOTA_ADAPTERS = Object.fromEntries(
+  Object.entries(ADAPTERS).map(([type, adapter]) => [type, refusingEndedSignIn(adapter)])
+) as Record<QuotaProviderType, QuotaAdapter>;
 
 export type QuotaMapUpdater = (
   updater: (prev: Record<string, QuotaCardState>) => Record<string, QuotaCardState>

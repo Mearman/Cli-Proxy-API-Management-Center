@@ -4,7 +4,7 @@ import { apiClient } from './client';
 import type { OAuthStartResponse } from './oauth';
 
 /**
- * Only the sign-in verdict is read. v8 also reports stages, verification and adoption flags
+ * Only the sign-in verdict and the end of the sign-in are read. v8 also reports stages, verification and adoption flags
  * for every credential; the UI does not act on them, so they are not carried.
  */
 export function normalizeCredentialRecovery(raw: unknown): CredentialRecovery | undefined {
@@ -15,6 +15,7 @@ export function normalizeCredentialRecovery(raw: unknown): CredentialRecovery | 
     requiresSignIn: typeof raw.requires_sign_in === 'boolean' ? raw.requires_sign_in : undefined,
     action: text('next_action'),
     renewal: text('renewal_state'),
+    endsAt: text('sign_in_expires_at'),
   };
   return Object.values(recovery).some((value) => value !== undefined) ? recovery : undefined;
 }

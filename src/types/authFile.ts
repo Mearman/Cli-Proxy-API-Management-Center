@@ -48,6 +48,8 @@ export interface CredentialRecovery {
   action?: string;
   /** `renewal_state`; only `expired_sign_in_required` changes the wording. */
   renewal?: string;
+  /** When the sign-in itself ends; refreshing does not extend it. */
+  endsAt?: string;
 }
 
 export interface AuthFileItem {

@@ -3,6 +3,8 @@
     "sign_in": "重新登入",
     "sign_in_required": "需要重新登入",
     "expired_sign_in_required": "已過期，需要重新登入",
+    "ends": "登入到期：{{date}}",
+    "ends_hint": "提供商會在此時間或提前幾天結束登入，重新整理不會延長。",
     "wrongCallback": "請貼上本次登入的回呼網址。",
     "sign_in_hint": "請在這裡登入同一個帳號。在其他機器或用戶端登入不會更新此代理上的憑證。",
     "signed_in": "已重新登入"

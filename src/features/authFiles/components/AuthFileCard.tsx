@@ -127,6 +127,11 @@ export function AuthFileCard(props: AuthFileCardProps) {
     ? formatDateTimeValue(file.siwcExpiresAt, i18n.language)
     : '';
 
+  const signInEnds =
+    !needsSignIn && file.recovery?.endsAt
+      ? formatDateTimeValue(file.recovery.endsAt, i18n.language)
+      : '';
+
   // Capture the entrance delay once so subsequent updates do not interrupt it.
   const [mountEntranceDelayMs] = useState<number | null>(entranceDelayMs ?? null);
   const cardClasses = [
@@ -254,6 +259,14 @@ export function AuthFileCard(props: AuthFileCardProps) {
           ·
         </span>
         <span title={t('auth_files.file_modified')}>{formatModified(file)}</span>
+        {signInEnds && (
+          <>
+            <span className={styles.metaDivider} aria-hidden="true">
+              ·
+            </span>
+            <span title={t('recovery.ends_hint')}>{t('recovery.ends', { date: signInEnds })}</span>
+          </>
+        )}
         {priorityValue !== undefined && (
           <>
             <span className={styles.metaDivider} aria-hidden="true">

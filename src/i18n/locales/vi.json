@@ -3,6 +3,8 @@
     "sign_in": "Đăng nhập lại",
     "sign_in_required": "Cần đăng nhập",
     "expired_sign_in_required": "Đã hết hạn; hãy đăng nhập lại",
+    "ends": "Đăng nhập hết hạn: {{date}}",
+    "ends_hint": "Nhà cung cấp kết thúc phiên đăng nhập vào thời điểm này hoặc sớm hơn vài ngày. Làm mới không gia hạn phiên.",
     "wrongCallback": "Dán URL callback của lần đăng nhập này.",
     "sign_in_hint": "Hãy đăng nhập cùng tài khoản tại đây. Đăng nhập trên máy hoặc ứng dụng khác sẽ không cập nhật proxy này.",
     "signed_in": "Đã đăng nhập lại"
