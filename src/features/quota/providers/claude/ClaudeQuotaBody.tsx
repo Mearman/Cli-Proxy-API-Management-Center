@@ -62,7 +62,12 @@ export function ClaudeQuotaBody({
 
   return (
     <>
-      <QuotaStaleNotice quota={quota} className={classes.codexResetCreditsError} />
+      <QuotaStaleNotice
+        quota={quota}
+        className={classes.codexResetCreditsError}
+        showObservation
+        retryAt={quota.retryAt}
+      />
       {(planType || planItems) && (
         <div className={classes.codexPlan}>
           {planType && (

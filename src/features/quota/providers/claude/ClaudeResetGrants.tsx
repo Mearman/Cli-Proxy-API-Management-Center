@@ -43,10 +43,16 @@ export function useClaudeResetGrants(
   const [dialog, setDialog] = useState<{ key: string; selected: string | null } | null>(null);
   const lock = useRef(false);
   const generation = useRef(0);
+  const open = Boolean(dialog && dialog.key === key && sessionActive && enabled);
+  useEffect(() => {
+    setStatus(null);
+    setMessage('');
+  }, [key, sessionActive]);
   useEffect(() => {
     const version = ++generation.current;
+    if (!open || disabled || !authIndex) return;
     setStatus(null);
-    if (!enabled || disabled || !sessionActive || !authIndex) return;
+    setMessage('');
     let cancelled = false;
     const current = () =>
       !cancelled && version === generation.current && session === apiClient.getConnectionRevision();
@@ -74,7 +80,7 @@ export function useClaudeResetGrants(
       cancelRead();
       generation.current += 1;
     };
-  }, [authIndex, key, enabled, disabled, sessionActive, session, refreshToken, reload]);
+  }, [authIndex, open, disabled, session, refreshToken, reload]);
 
   const operation = resetGrantOperations.inspect(key);
   const pending = operation && !operation.code ? operation : undefined;
@@ -84,7 +90,6 @@ export function useClaudeResetGrants(
   const blocked = !enabled || disabled || !sessionActive || !authIndex || busy || expired;
   const canRedeemGrant = (grantId: unknown) =>
     !blocked && canChooseResetGrant(status, pending?.grantId, grantId, now);
-  const open = Boolean(dialog && dialog.key === key && sessionActive && enabled);
   const selected = open ? (dialog?.selected ?? null) : null;
   const confirm = async () => {
     if (!open || !selected || !canRedeemGrant(selected) || lock.current || !authIndex) return;

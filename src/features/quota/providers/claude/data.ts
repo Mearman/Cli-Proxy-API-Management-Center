@@ -42,6 +42,8 @@ export type ClaudeQuotaData = {
   planType?: string | null;
   dollarWindows: ClaudeDollarWindow[];
   observedAt: string;
+  stale?: boolean;
+  retryAt?: string;
 };
 
 export const hasClaudeUsageData = (quota?: ClaudeQuotaState): boolean =>
@@ -246,9 +248,18 @@ const fetchClaudeQuota = async (file: AuthFileItem, t: TFunction): Promise<Claud
   }
 
   const result = usageResult.value;
+  const responseHeader = (name: string) =>
+    Object.entries(result.header).find(([key]) => key.toLowerCase() === name)?.[1]?.[0];
+  const observedAt = responseHeader('x-cpa-quota-observed-at');
+  const stale = responseHeader('x-cpa-quota-stale') === 'true';
+  const retryAt = responseHeader('x-cpa-quota-retry-at');
 
   if (result.statusCode < 200 || result.statusCode >= 300) {
-    throw createStatusError(getApiCallErrorMessage(result), result.statusCode);
+    const message = getApiCallErrorMessage(result);
+    const retry = retryAt
+      ? t('claude_quota.next_check', { time: new Date(retryAt).toLocaleString() })
+      : '';
+    throw createStatusError(retry ? `${message} ${retry}` : message, result.statusCode);
   }
 
   const payload = parseClaudeUsagePayload(result.body ?? result.bodyText);
@@ -260,9 +271,10 @@ const fetchClaudeQuota = async (file: AuthFileItem, t: TFunction): Promise<Claud
   if (!snapshot) {
     throw new Error(t('claude_quota.empty_windows'));
   }
-  // The server decides from its own usage read; a server without the endpoint must not fail the display.
-  const reconciled = await authFilesApi.reconcileCooldown(authIndex).catch(() => null);
-  if (reconciled?.cleared) void triggerHeaderRefresh();
+  if (!stale) {
+    const reconciled = await authFilesApi.reconcileCooldown(authIndex).catch(() => null);
+    if (reconciled?.cleared) void triggerHeaderRefresh();
+  }
   const dollarWindows = snapshot.dollarWindows;
   // Full dollar balances get their own amount/reset rows, not a second plan meter.
   const windows = buildClaudeQuotaWindows(payload, t).filter(
@@ -283,7 +295,9 @@ const fetchClaudeQuota = async (file: AuthFileItem, t: TFunction): Promise<Claud
     windows,
     extraUsage: snapshot.extraUsage,
     dollarWindows,
-    observedAt: new Date().toISOString(),
+    observedAt: observedAt ?? new Date().toISOString(),
+    stale,
+    retryAt,
     planType,
   };
 };
@@ -303,7 +317,8 @@ export const CLAUDE_CONFIG: QuotaProviderData<ClaudeQuotaState, ClaudeQuotaData>
     planType: data.planType,
     dollarWindows: data.dollarWindows,
     observedAt: data.observedAt,
-    stale: false,
+    stale: data.stale === true,
+    retryAt: data.retryAt,
   }),
   buildErrorState: (message, status) => ({
     status: 'error',
