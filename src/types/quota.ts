@@ -222,6 +222,7 @@ export interface RetainedQuota {
 }
 
 export interface ClaudeQuotaState extends RetainedQuota {
+  retryAt?: string;
   status: 'idle' | 'loading' | 'success' | 'error';
   windows: ClaudeQuotaWindow[];
   extraUsage?: ClaudeExtraUsage | null;

@@ -5,14 +5,20 @@ import type { RetainedQuota } from '@/types';
 export function QuotaStaleNotice({
   quota,
   className,
+  showObservation = false,
+  retryAt,
 }: {
   quota: RetainedQuota & { status?: string };
   className: string;
+  showObservation?: boolean;
+  retryAt?: string;
 }) {
   const { t, i18n } = useTranslation();
-  if (!quota.stale) return null;
+  if (!quota.stale && !(showObservation && quota.observedAt)) return null;
   const key =
-    quota.status === 'error' ? 'claude_quota.stale_snapshot' : 'claude_quota.saved_snapshot';
+    quota.stale && quota.status === 'error'
+      ? 'claude_quota.stale_snapshot'
+      : 'claude_quota.saved_snapshot';
   return (
     <div role="status" className={className}>
       {t(key, {
@@ -20,6 +26,14 @@ export function QuotaStaleNotice({
           ? new Date(quota.observedAt).toLocaleString(i18n.resolvedLanguage)
           : '--',
       })}
+      {quota.stale && retryAt && (
+        <>
+          {' '}
+          {t('claude_quota.next_check', {
+            time: new Date(retryAt).toLocaleString(i18n.resolvedLanguage),
+          })}
+        </>
+      )}
     </div>
   );
 }
