@@ -6,6 +6,7 @@ const REASON_KEYS: Record<string, string> = {
   cloudflare_challenge: 'auth_files.cooldown_reason_cloudflare_challenge',
   invalid_grant: 'auth_files.cooldown_reason_invalid_grant',
   unauthorized: 'auth_files.cooldown_reason_unauthorized',
+  claude_organisation_oauth_refused: 'auth_files.cooldown_reason_claude_organisation_oauth_refused',
   payment_required: 'auth_files.cooldown_reason_payment_required',
   not_found: 'auth_files.cooldown_reason_not_found',
   model_not_supported: 'auth_files.cooldown_reason_model_not_supported',

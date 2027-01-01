@@ -275,6 +275,7 @@
     "cooldown_reason_cloudflare_challenge": "Cloudflare Doğrulaması",
     "cooldown_reason_invalid_grant": "Geçersiz Yetki",
     "cooldown_reason_unauthorized": "Yetkisiz",
+    "cooldown_reason_claude_organisation_oauth_refused": "Claude kuruluşu OAuth kullanımına izin vermiyor",
     "cooldown_reason_payment_required": "Erişim Kısıtlı (402/403; Faturalama Tanısı Değil)",
     "cooldown_reason_not_found": "Kaynak Bulunamadı",
     "cooldown_reason_model_not_supported": "Model Desteklenmiyor",
