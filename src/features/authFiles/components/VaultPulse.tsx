@@ -44,7 +44,9 @@ export function VaultPulse({ files, statusBarCache }: VaultPulseProps) {
       files.slice(0, MAX_BARS).map((file) => {
         const disabled = file.disabled === true;
         let state: PulseState;
-        if (file.unavailable === true) {
+        if (file.claudeNoSeat) {
+          state = 'idle';
+        } else if (file.unavailable === true) {
           state = 'problem';
         } else if (hasAuthFileStatusWarning(file)) {
           state = 'warning';

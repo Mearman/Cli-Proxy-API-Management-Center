@@ -80,6 +80,7 @@ export interface AuthFileItem {
   runtimeOnly?: boolean | string;
   disabled?: boolean;
   unavailable?: boolean;
+  claudeNoSeat?: boolean;
   status?: string;
   statusMessage?: string;
   lastRefresh?: string | number;

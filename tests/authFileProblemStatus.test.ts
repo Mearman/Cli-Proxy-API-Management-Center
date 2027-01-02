@@ -32,6 +32,20 @@ describe('auth file problem status', () => {
     ).toBe(false);
   });
 
+  test('keeps a Claude login without a seat out of problem credential actions', () => {
+    expect(
+      isProblemAuthFile(
+        authFile({
+          type: 'claude',
+          status: 'pending',
+          statusMessage: 'No seat',
+          unavailable: true,
+          claudeNoSeat: true,
+        })
+      )
+    ).toBe(false);
+  });
+
   test('ignores healthy status messages', () => {
     expect(isProblemAuthFile(authFile({ status: 'active', statusMessage: 'ok' }))).toBe(false);
   });

@@ -316,6 +316,7 @@ const normalizeAuthFileEntry = (
   return {
     ...entry,
     recovery: normalizeCredentialRecovery(entry),
+    claudeNoSeat: entry.claude_no_seat === true,
     siwcBindSupported: entry.siwc_bind_supported === true,
     useSiwc: entry.use_siwc === true,
     siwcBound: entry.siwc_bound === true,

@@ -412,6 +412,7 @@
     "cooldown_reason_cloudflare_challenge": "Thử thách Cloudflare",
     "cooldown_reason_invalid_grant": "Cấp quyền không hợp lệ",
     "cooldown_reason_unauthorized": "Chưa được ủy quyền (Unauthorized)",
+    "claude_no_seat": "Chưa được cấp chỗ",
     "cooldown_reason_claude_organisation_oauth_refused": "Tổ chức Claude không cho phép OAuth",
     "cooldown_reason_payment_required": "Truy cập bị hạn chế (402/403; không phải chẩn đoán thanh toán)",
     "cooldown_reason_not_found": "Không tìm thấy tài nguyên",

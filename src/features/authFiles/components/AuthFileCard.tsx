@@ -100,7 +100,7 @@ export function AuthFileCard(props: AuthFileCardProps) {
   const typeColor = getTypeColor(providerKey, resolvedTheme);
 
   const quotaType = resolveAuthFileQuotaType(file, quotaFilterType);
-  const showQuotaLayout = Boolean(quotaType) && !isRuntimeOnly && !compact;
+  const showQuotaLayout = Boolean(quotaType) && !isRuntimeOnly && !compact && !file.claudeNoSeat;
 
   const successCount = file.successCount ?? 0;
   const failureCount = file.failureCount ?? 0;
@@ -194,6 +194,8 @@ export function AuthFileCard(props: AuthFileCardProps) {
           {noteValue}
         </p>
       )}
+
+      {file.claudeNoSeat && <p className={styles.note}>{t('auth_files.claude_no_seat')}</p>}
 
       {showStatusWarning && (
         <div className={styles.warning} title={rawStatusMessage}>

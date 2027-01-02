@@ -146,7 +146,11 @@ export const HEALTHY_AUTH_FILE_STATUS_MESSAGES = new Set([
 /** 是否存在非健康的 status_message（卡片告警态 / 谱条琥珀色共用判定）。 */
 export const hasAuthFileStatusWarning = (file: AuthFileItem): boolean => {
   const message = getAuthFileStatusMessage(file);
-  return Boolean(message) && !HEALTHY_AUTH_FILE_STATUS_MESSAGES.has(message.toLowerCase());
+  return (
+    !file.claudeNoSeat &&
+    Boolean(message) &&
+    !HEALTHY_AUTH_FILE_STATUS_MESSAGES.has(message.toLowerCase())
+  );
 };
 
 /**
@@ -155,7 +159,7 @@ export const hasAuthFileStatusWarning = (file: AuthFileItem): boolean => {
  */
 export const isProblemAuthFile = (file: AuthFileItem): boolean => {
   const status = typeof file.status === 'string' ? file.status.trim().toLowerCase() : '';
-  if (file.disabled === true || status === 'disabled') return false;
+  if (file.disabled === true || status === 'disabled' || file.claudeNoSeat) return false;
   return (
     fileNeedsRecoverySignIn(file) ||
     file.unavailable === true ||
